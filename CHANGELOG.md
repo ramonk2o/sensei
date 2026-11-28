@@ -8,6 +8,10 @@ applied to how the skills behave.
 
 ## [Unreleased]
 
+## [2.0.1] - 2026-11-28
+
+The check script's release mode now passes right after the release commit.
+
 ### Fixed
 
 - The check script's release mode no longer fails on an empty `[Unreleased]` right after the release commit: an empty `[Unreleased]` means nothing to release only once the newest version is tagged.
