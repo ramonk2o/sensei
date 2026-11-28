@@ -8,6 +8,10 @@ applied to how the skills behave.
 
 ## [Unreleased]
 
+### Fixed
+
+- The check script's release mode no longer fails on an empty `[Unreleased]` right after the release commit: an empty `[Unreleased]` means nothing to release only once the newest version is tagged.
+
 ## [2.0.0] - 2026-11-27
 
 `introduce` is renamed `help`, a change that only renames something needs just its reason instead of a case, and `spar` runs only when called by name.

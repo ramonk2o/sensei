@@ -279,8 +279,17 @@ def check_changelog(root, release):
     if nums != sorted(nums, reverse=True) or len(set(nums)) != len(nums):
         err("CHANGELOG.md: versions aren't in strictly descending order")
     if release and unreleased_items == 0:
-        err("CHANGELOG.md: [Unreleased] is empty: nothing to release")
+        # Right after the release commit [Unreleased] is empty by design; it means nothing
+        # to release only once the newest version is tagged (or can't be told apart).
+        newest = ".".join(map(str, nums[0])) if nums else None
+        if not newest or not (root / ".git").exists() or tagged(root, newest):
+            err("CHANGELOG.md: [Unreleased] is empty and the newest version is tagged: nothing to release")
     return nums[0] if nums else None
+
+
+def tagged(root, version):
+    out = run(["git", "tag", "--list", f"v{version}", f"*--v{version}"], root)
+    return bool(out and out.returncode == 0 and out.stdout.strip())
 
 
 def main_branch(root):
@@ -462,7 +471,7 @@ def check_one_skill(folder, args):
 def main():
     ap = argparse.ArgumentParser(description="Consistency checks for a skill plugin repository.")
     ap.add_argument("root", nargs="?", default=".")
-    ap.add_argument("--release", action="store_true", help="release checks: non-empty [Unreleased], validate --profile directory")
+    ap.add_argument("--release", action="store_true", help="release checks: something to release in [Unreleased] or an untagged newest version, validate --profile directory")
     ap.add_argument("--scope-map", action="store_true", help="print each skill's description and opening, then exit")
     ap.add_argument("--no-validate", action="store_true", help="skip claude plugin validate")
     ap.add_argument("--skill", metavar="FOLDER",
