@@ -78,5 +78,5 @@ These are the operations more than one skill runs. Listing, discarding and clean
   2. the entries that need clarification, oldest first, each with what it lacks and the ready entries it blocks;
   3. the one to take next: the first in the table with no open blocker that isn't taken (An entry, Taken), with its tier's model (`models.md`). When there's none, the entry to clarify first: one that blocks a ready entry, or else the oldest.
 
-  Place an entry with no readiness label by `ready.md`, say which ones they are, and offer to label them (`log`'s Clean up).
-- **Done:** when `train` finishes a change that came from an entry, the entry leaves the backlog in that change's commit: in `backlog/`, its file is removed; in GitHub issues, it closes as the Mapping of `../skills/log/references/issues.md` says (Done).
+  Place an entry with no readiness label by `ready.md`, say which ones they are, and offer to label them (Clean up, in `../skills/log/references/backlog.md`).
+- **Done:** when `train` finishes a change that came from an entry, the entry leaves the backlog with that change: in `backlog/`, its file is removed in the change's commit; in GitHub issues, it closes as the Mapping of `../skills/log/references/issues.md` says (Done).
