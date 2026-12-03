@@ -103,7 +103,7 @@ Two read-only agents review changes for `train`, and a skill made elsewhere for 
 `scripts/check.py` checks:
 - sizes and description lengths against your principles, and, on a branch, each changed SKILL.md's and description's size and growth against main (information only);
 - names across folders, README, manifests and any file marked `<!-- sensei:listing -->`;
-- the files each skill points to, each path resolving from the file that names it;
+- the files each skill and each file in `shared/` point to, each path resolving from the file that names it;
 - the changelog's structure, and that each branch changing the plugin has a changelog entry;
 - `claude plugin validate`, on an archive of the last commit.
 
