@@ -2,7 +2,7 @@
 
 When the project's CLAUDE.md gives GitHub issues as its Backlog fact, the backlog lives in the repository's issues instead of `backlog/`. It shows what's wanted as it changes, without waiting for a merge, and a contributor's report is already in it. CHANGELOG.md stays a file, since it changes in the same commit as the skills.
 
-Everything in `backlog.md` and `ready.md` (this folder) still holds (each entry starts from its case, what each field is for, when an entry is ready, write only what the maintainer said) except where entries are stored, which this file replaces. Use `gh`, signed in (`gh auth status`). If it isn't, or the repository has issues turned off, stop and tell the maintainer: falling back to `backlog/` would split the backlog in two places. This file holds what every skill that reads issues uses; the operations only `log` runs on them are in `../skills/log/references/issues.md`.
+Everything in `backlog.md` and `ready.md` (this folder) still holds (each entry starts from its case, what each field is for, when an entry is ready, write only what the maintainer said) except where entries are stored, which this file replaces. Use `gh`, signed in (`gh auth status`). If it isn't, or the repository has issues turned off, stop and tell the maintainer: falling back to `backlog/` would split the backlog in two places. This file holds what every skill that reads or writes issues uses; the operations only `log` runs on them are in `../skills/log/references/issues.md`.
 
 ## Mapping
 
@@ -29,6 +29,9 @@ Read an issue again before using it (`gh issue view <number> --comments`): other
 Write issues and comments in the documents' language (the CLAUDE.md's, English when it names none), as `backlog/` is.
 
 Nothing about the backlog is committed in this mode: the issue is the record.
+
+- **Create:** `gh issue create --title "<title>" --body-file <file> --label <area>,<type>,<readiness>`, adding `--blocked-by <numbers>` when it has blockers and the relationship is available. Give the maintainer the link.
+- **Change readiness or blockers:** `gh issue edit <number> --add-label <readiness> --remove-label <the other>`; `--add-blocked-by` or `--remove-blocked-by <numbers>`.
 
 ## Check for duplicates
 

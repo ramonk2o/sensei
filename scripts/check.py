@@ -135,6 +135,17 @@ def read_limits(places, args):
 REF_RE = re.compile(r"(?<![\w/.-])((?:(?:\.\./)+(?:[\w-]+/){0,2})?(?:references|scripts|assets|agents|shared)/[\w./-]*[\w-]\.[a-z]{1,5})")
 
 
+def sibling_pointer(src, target, sdir, own):
+    """Warn when a path resolves into another skill's folder: content several skills use belongs in shared/."""
+    try:
+        parts = Path(os.path.normpath(target)).relative_to(sdir).parts
+    except ValueError:
+        return
+    if len(parts) > 1 and parts[0] != own:
+        warn(f"{src}: points into the skill '{parts[0]}' folder; content several skills use "
+             f"goes in the plugin's shared/ folder, extracted by section, so no skill reads another's")
+
+
 def check_skill(skill_md, limits, rel, plugin=None):
     """One skill folder. plugin is the plugin that holds it, or None for a loose skill."""
     folder = skill_md.parent
@@ -166,6 +177,8 @@ def check_skill(skill_md, limits, rel, plugin=None):
             # A path resolves from its own file: a reference's from its folder, SKILL.md's from the skill's.
             base = here if here is not None else folder
             if (base / ref).exists():
+                if sdir:
+                    sibling_pointer(src, base / ref, sdir, folder.name)
                 continue
             if plugin is not None and (plugin / ref).exists():
                 if ref.startswith("shared/"):
@@ -182,7 +195,8 @@ def check_skill(skill_md, limits, rel, plugin=None):
             if owners:
                 path = os.path.relpath(owners[0] / ref, base)
                 warn(f"{src}: names {ref}, which exists only in {', '.join(d.name for d in owners)} "
-                     f"(fine if the text says whose it is; a path to read is {path})")
+                     f"(fine if the text says whose it is; a path to read is {path}, but content "
+                     f"several skills use goes in shared/ instead)")
             else:
                 err(f"{src}: names {ref}, which doesn't exist")
     return {"name": name or folder.name, "description": desc, "body": body,

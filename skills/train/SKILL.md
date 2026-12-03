@@ -54,7 +54,7 @@ Then ask whether it needs clarification (`../../shared/ready.md`, for an entry o
 
 ### 3. The change plan
 Present one message with:
-- **What changes,** and in which files; for each new file, one sentence on why it lives in its folder (SKILL.md, `references/`, `assets/`, `scripts/`), from the glossary.
+- **What changes,** and in which files; for each new file, one sentence on why it lives in its folder (SKILL.md, `references/`, `assets/`, `scripts/`, or the plugin's `shared/`), from the glossary.
 - **Why:** the case, and the root it points to, not just the example.
 - **Principle touched:** which of the target's principles the change touches, quoting what each says. If it goes against one, read `../../shared/conflicts.md` and propose a way out as it says.
 - **Siblings that state this rule:** search the whole repository for the rule's key terms and for the skill's name (`grep -rn`), and list every other file that must change in the same branch. That includes other skills that state the rule, the README and the manifests when names or scope change, and the "leaves out" opening of each sibling when scope moves. Say what you searched for. "None" is an answer only after the search.

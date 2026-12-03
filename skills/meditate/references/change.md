@@ -17,12 +17,12 @@ The case comes first: the rest depends on it.
 - **The case,** or the reason that stands in for it: what counts, and when, is in `../../../shared/ready.md`. For a new skill, it is the requests the skill must serve and the good result for each.
 - **The behavior wanted:** what each skill involved does after the change, for each request of the case. With only a reason, what each skill involved holds, states or points to after the change and, when answers change, which kind of request gets a different answer and how, without inventing a request; the criteria for it are in `../../../shared/backlog.md`, Acceptance criteria.
 - **The border:** what the change leaves out and, when scope moves between skills, which requests fall on each side.
-- **Skills:** for a new skill, a scope that moves, or a reference several skills will share, also settle what applies of the Skills group in `new-plugin.md` (What to settle): the split, the folder and borders, the invocation, which skill keeps a shared reference.
+- **Skills:** for a new skill, a scope that moves, or content several skills will share (it goes in the plugin's `shared/` folder), also settle what applies of the Skills group in `new-plugin.md` (What to settle): the split, the folder and borders, the invocation, which `shared/` file holds the content.
 - **Principles:** a change that goes against one of the project's principles is a design decision. Name the principle and recommend a way out, weighed as `../../../shared/conflicts.md` says.
 
 ## Writing
 
-Write the issues where the CLAUDE.md's Backlog fact says, as `log` does: in the format of `../../../shared/backlog.md`, and through `../../../shared/issues.md` and `../../log/references/issues.md` (Operations) when they live in GitHub issues. In issues, say before the OK that they're visible to everyone who can see the repository once created.
+Write the issues where the CLAUDE.md's Backlog fact says, as `log` does: in the format of `../../../shared/backlog.md`, and through `../../../shared/issues.md` (Writing to issues) when they live in GitHub issues. In issues, say before the OK that they're visible to everyone who can see the repository once created.
 - **An entry the change came from** becomes one of the issues, rewritten in place, so it keeps its number and discussion. When no issue matches it, discard it with "split into #…" as the reason.
 - **In `backlog/`,** commit only the entry files, on the branch you're on ("Backlog: plan <the change>").
 
