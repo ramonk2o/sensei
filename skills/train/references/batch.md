@@ -4,7 +4,7 @@ When the maintainer names backlog issues, as a list or a range, and asks to take
 
 ## Before the first
 
-Read every named issue again (`../../log/references/issues.md`, Writing to issues; in `backlog/`, its file) and sort them:
+Read every named issue again (`../../../shared/issues.md`, Writing to issues; in `backlog/`, its file) and sort them:
 - **Done:** closed, or its file gone. Skip it: a repeated request doesn't redo it.
 - **Left out:** it needs clarification (`../../../shared/ready.md`), or it has an open blocker that isn't in the batch, or it's taken by other work (`../../../shared/backlog.md`, An entry, Taken). Skip it and say why in the report.
 - **To build:** the rest, in blocked-by order (an issue after the ones in the batch that block it), and otherwise lowest number first. An issue with a branch `<number>-…` or assigned to the maintainer's own account is resumed from that branch, not left out as taken, since the maintainer named it: the subagent reads what the branch already holds and goes on from the step it reached.

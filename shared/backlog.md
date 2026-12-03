@@ -2,7 +2,7 @@
 
 The backlog holds what may come: ideas, bugs and debt left for later. Each entry starts from the case that produced it, because a change judged without its case gets built wrong. Done work leaves the backlog. It lives on in the changelog and in git history.
 
-The entries live in GitHub issues when the project's CLAUDE.md gives them as its Backlog fact (`../skills/log/references/issues.md`), and otherwise in a `backlog/` folder at the repository root, one file per entry, mirroring an issue.
+The entries live in GitHub issues when the project's CLAUDE.md gives them as its Backlog fact (`issues.md`), and otherwise in a `backlog/` folder at the repository root, one file per entry, mirroring an issue.
 
 ## An entry
 
@@ -38,12 +38,12 @@ The entries live in GitHub issues when the project's CLAUDE.md gives them as its
 - **Motivation** is the case, condensed: the request, what happened, what should have happened; for a skill not built yet, the concrete requests the skill must serve. Quote every request whole, since the tests run on it, and condense the rest to key phrases. When the case, or a request in it, is only the maintainer's account of what happened, with no conversation or excerpt, or a request they expect, mark it "(hypothetical)", since the first real case can overturn what's built on it. With no case at all, write "No case recorded". A change that needs no case (`ready.md`) records `Reason: <the maintainer's words>` instead.
 - **Acceptance criteria:** what a good result looks like for each request of the case, or another way to tell the change works. With only a reason, they're statements about the text that a cold reader can answer yes or no, e.g. "deck points to outline's reference instead of restating its steps".
 - **Blocked by:** the entries that must be done before this one. An **open blocker** is one of them not done yet:
-  - in GitHub issues, an open issue in the entry's blocked-by relationship (`gh issue view <number> --json blockedBy`); the body's field counts only where the Mapping of `../skills/log/references/issues.md` says the relationship isn't available;
+  - in GitHub issues, an open issue in the entry's blocked-by relationship (`gh issue view <number> --json blockedBy`); the body's field counts only where the Mapping of `issues.md` says the relationship isn't available;
   - in `backlog/`, an entry named in the field whose file exists with `status: open`.
 
   A discarded blocker (closed as not planned, as `gh issue view <number> --json stateReason,comments` shows, or `status: discarded`) doesn't block. Say it was discarded and why, since its reason may change whether the entry is still ready.
 - **Model:** the tier of model the change needs (`models.md`).
-- **Taken:** an entry `train` is building, so What's next doesn't offer it to another session. In GitHub issues, it has an assignee (`../skills/log/references/issues.md`, Mapping), and removing the assignee releases it. In `backlog/`, a branch starts with its number and a hyphen (`7-deck-duration-question`) in `git branch --all`, remote branches included as last fetched. A mark in the entry's file wouldn't do: a session reads `backlog/` as its own branch has it. Another worktree of the same clone sees the branch at once; another clone, once it's pushed. Deleting the branch releases the entry, on the maintainer's word, since it may hold work.
+- **Taken:** an entry `train` is building, so What's next doesn't offer it to another session. In GitHub issues, it has an assignee (`issues.md`, Mapping), and removing the assignee releases it. In `backlog/`, a branch starts with its number and a hyphen (`7-deck-duration-question`) in `git branch --all`, remote branches included as last fetched. A mark in the entry's file wouldn't do: a session reads `backlog/` as its own branch has it. Another worktree of the same clone sees the branch at once; another clone, once it's pushed. Deleting the branch releases the entry, on the maintainer's word, since it may hold work.
 - **Write only what the maintainer said or decided.** An assumption is an open question. The type, area, readiness and tier are yours to set from what was said.
 
 ## The folder
@@ -79,4 +79,4 @@ These are the operations more than one skill runs. Listing, discarding and clean
   3. the one to take next: the first in the table with no open blocker that isn't taken (An entry, Taken), with its tier's model (`models.md`). When there's none, the entry to clarify first: one that blocks a ready entry, or else the oldest.
 
   Place an entry with no readiness label by `ready.md`, say which ones they are, and offer to label them (Clean up, in `../skills/log/references/backlog.md`).
-- **Done:** when `train` finishes a change that came from an entry, the entry leaves the backlog with that change: in `backlog/`, its file is removed in the change's commit; in GitHub issues, it closes as the Mapping of `../skills/log/references/issues.md` says (Done).
+- **Done:** when `train` finishes a change that came from an entry, the entry leaves the backlog with that change: in `backlog/`, its file is removed in the change's commit; in GitHub issues, it closes as the Mapping of `issues.md` says (Done).

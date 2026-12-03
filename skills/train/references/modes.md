@@ -20,7 +20,7 @@ Switch to an up-to-date main; with pull requests, create a short branch from it 
   - what it costs in size or turns.
 - Say what's missing for a decision: the case, the version where it happened, an example.
 
-When the backlog lives in GitHub issues, an issue the maintainer accepts becomes the backlog entry as it is (`../../log/references/issues.md`, A contributor's issue).
+When the backlog lives in GitHub issues, an issue the maintainer accepts becomes the backlog entry as it is (`../../../shared/issues.md`, A contributor's issue).
 
 Draft the reply in the repository's documents language (English by default). Publish nothing (comment, label, close, merge) without the maintainer's OK to that exact text and action.
 
