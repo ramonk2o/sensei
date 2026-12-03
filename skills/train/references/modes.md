@@ -15,7 +15,7 @@ Switch to an up-to-date main; with pull requests, create a short branch from it 
 - Judge it with the target's questions for judging a proposal (`docs/principles.md`):
   - which real case it comes from, or its reason when it needs no case;
   - whether it changes behavior or only wording;
-  - whether it conflicts with a principle, and if so which way out fits (`conflicts.md`);
+  - whether it conflicts with a principle, and if so which way out fits (`../../../shared/conflicts.md`);
   - whether it fits an existing skill;
   - what it costs in size or turns.
 - Say what's missing for a decision: the case, the version where it happened, an example.
@@ -32,7 +32,7 @@ When the maintainer asks to check the whole plugin ("audit the plugin", "is ever
 1. Run the check script (its path is in SKILL.md, step 5), plain and with `--scope-map`.
 2. Start `sensei:sweeper` on each skill, or on the whole plugin when it is small. The base is "none", the files to read in full are all the skill's files, and the siblings are the other skills (see `review.md`, Starting them). Start `sensei:examiner` on each skill too: base "none", that skill's files, the other skills as siblings, and the writing guide (path in SKILL.md, step 6). Its cuts are the audit's pruning pass.
 3. Read the scope map yourself for overlap: two skills whose descriptions claim the same request, or a skill whose opening doesn't say what it leaves to a sibling.
-4. List what you found that passes the bar in `review.md` (Using the findings), grouped by skill and ranked, with a proposed fix for each, then each skill's cuts (`review.md`, Using the findings). For a conflict with a principle, the fix is the way out weighed as in `conflicts.md`. Edit nothing before the maintainer picks what to fix.
+4. List what you found that passes the bar in `review.md` (Using the findings), grouped by skill and ranked, with a proposed fix for each, then each skill's cuts (`review.md`, Using the findings). For a conflict with a principle, the fix is the way out weighed as in `../../../shared/conflicts.md`. Edit nothing before the maintainer picks what to fix.
 
 Each fix then goes through the form for its kind. The finding is its real case (SKILL.md, step 1). The cuts the maintainer picks for one skill go together as one behavior change, and also as a description change when a cut touches the description. The cuts are its case, and the maintainer's pick, which names exactly what to remove, approves its plan. Its cold reader compares the cut text with main (`testing.md`, Cuts from an audit).
 

@@ -18,7 +18,7 @@ The case comes first: the rest depends on it.
 - **The behavior wanted:** what each skill involved does after the change, for each request of the case. With only a reason, what each skill involved holds, states or points to after the change and, when answers change, which kind of request gets a different answer and how, without inventing a request; the criteria for it are in `../../../shared/backlog.md`, Acceptance criteria.
 - **The border:** what the change leaves out and, when scope moves between skills, which requests fall on each side.
 - **Skills:** for a new skill, a scope that moves, or a reference several skills will share, also settle what applies of the Skills group in `new-plugin.md` (What to settle): the split, the folder and borders, the invocation, which skill keeps a shared reference.
-- **Principles:** a change that goes against one of the project's principles is a design decision. Name the principle and recommend a way out, weighed as `../../train/references/conflicts.md` says.
+- **Principles:** a change that goes against one of the project's principles is a design decision. Name the principle and recommend a way out, weighed as `../../../shared/conflicts.md` says.
 
 ## Writing
 

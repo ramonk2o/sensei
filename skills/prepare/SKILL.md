@@ -45,7 +45,7 @@ Propose only what's missing:
 - the backlog's home, and an existing BACKLOG.md's move into it: read `references/backlog.md`;
 - `docs/principles.md`.
 
-**Principles,** when `docs/principles.md` is missing, are settled with the user in rounds: read `references/principles.md` and run them now, before drafting anything else. When the file exists, propose only its limits block if it lacks one, from the limits it already states, or the defaults in `references/principles.md` when it states none.
+**Principles,** when `docs/principles.md` is missing, are settled with the user in rounds: read `../../shared/principles-file.md` and run them now, before drafting anything else. When the file exists, propose only its limits block if it lacks one, from the limits it already states, or the defaults in `../../shared/principles-file.md` when it states none.
 
 **Git:** if it isn't a repository, propose `git init -b main` (git's own default name varies with its version and settings) and a `.gitignore` with OS files (`.DS_Store` and the like), `.claude/settings.local.json` and `evals/**/results/`. If it is, propose only the lines its `.gitignore` is missing.
 

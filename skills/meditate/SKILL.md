@@ -22,19 +22,7 @@ Read where you are before asking anything:
 
 Settle every decision the issues need, in rounds. Your mode's reference says what there is to settle.
 - **The tree:** keep the list of open decisions, each with the decisions it depends on. One is ready to ask once everything it depends on is settled. When an answer opens a new decision, add it.
-- **A round:** the ready decisions, up to five, riskiest first, numbered. Each has a short title, the question with its options when it has any, and a line of its own that opens with the recommendation in bold, then its reason in one line:
-
-  ```
-  1. **Sending.** Should the plugin send the emails, or only write them?
-     - **Recommended: only write them.** Sending needs access to the user's mail account.
-  ```
-
-  When a decision is the shape of an output (a round's format, a changelog entry), show each option as a short sample of that output, not a description.
-
-  Ask each question by what it changes in the user's work, not by the internal concept: "When you ask 'review this post', which skill should answer?", not "Border: copy or review?"
-
-  Ready decisions past five wait for the next round. The first round opens by saying how rounds work: each question has a recommendation and its reason, "ok" accepts them all, a number disagrees. End every round with one line: the user needs to answer only what they disagree with, and the case when the round asks for it.
-- **The reply** accepts every recommendation it doesn't contest: "ok" accepts them all, "I disagree with 3" accepts the others. A question it mentions without deciding is asked again in the next round.
+- **A round and the reply:** the ready decisions are asked, and the reply read, as `../../shared/rounds.md` says.
 - **The case** is the exception: only the user has it, so ask for it without proposing one, since an invented request tests only what the model already expects. What counts as one, how often to ask for it, and when the change needs only its reason are in `../../shared/ready.md`.
 - **Facts aren't questions:** what the repository holds, what is installed, what Claude Code allows. Look them up, in an agent if the session can start one, so the reading stays out of the conversation, and give the answer with where it came from. While it runs, only the decisions that depend on the fact wait: ask the other ready ones in the current round, before the agent reports.
 - **The end:** no decision left open. Approving a round's answers isn't the OK to write.
