@@ -7,6 +7,7 @@ How to write a skill's text. The target plugin's `docs/principles.md` comes firs
 A skill is read by a model that has only the text and the user's request. It never saw the conversation where the skill was designed, and it will run in thousands of situations nobody tested. Write for that reader:
 - **Use the imperative** for instructions ("Ask for the case before proposing"), and plain statements for facts.
 - **Don't name the tools of one surface.** Describe what the session can do ("if the session can start an agent"), unless the target's principles say otherwise.
+- **Keep examples general.** An example pulls the model toward its surface. Use examples for formats, tones and borderline cases, and make sure they don't become the only shape the skill produces.
 
 ## Lean
 

@@ -8,7 +8,6 @@ The change starts from one real case, but the skill must work for every case lik
 - **Find the root.** Ask what made the skill fail there: a missing step, an ambiguous rule, a wrong default. Write the fix at that level, not as a patch for the exact words of the example.
 - **Sharpen before adding.** Find the sentence that already covers the failure and sharpen or replace it. Add one only when none exists: a skill that only gains sentences grows a clause per case.
 - **Change the approach when a problem persists.** If a rule was already tightened once and the failure came back, more emphasis rarely helps. Try another framing, an example of the reasoning, or moving the step earlier.
-- **Keep examples general.** An example pulls the model toward its surface. Use examples for formats, tones and borderline cases, and make sure they don't become the only shape the skill produces.
 
 ## A new skill starts minimal
 
