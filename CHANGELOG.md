@@ -14,6 +14,7 @@ applied to how the skills behave.
 
 ### Changed
 
+- meditate, train and log: the rule on when a change needs a case, and when its reason is enough, is stated in one place, `log`'s backlog format (Ready), and the others point to it, as does principle 2; no skill answers a request differently.
 - train: before merging a pull request, it brings main into the branch, keeps both sides of a CHANGELOG.md conflict, runs the check script again and pushes, so a pull request merges cleanly after others reached main in parallel.
 
 ## [2.0.1] - 2026-11-28
