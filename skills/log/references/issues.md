@@ -2,7 +2,7 @@
 
 When the project's CLAUDE.md gives GitHub issues as its Backlog fact, the backlog lives in the repository's issues instead of `backlog/`. It shows what's wanted as it changes, without waiting for a merge, and a contributor's report is already in it. CHANGELOG.md stays a file, since it changes in the same commit as the skills.
 
-Everything in `backlog.md` still holds (each entry starts from its case, what each field is for, when an entry is ready, write only what the maintainer said) except where entries are stored, which this file replaces. Use `gh`, signed in (`gh auth status`). If it isn't, or the repository has issues turned off, stop and tell the maintainer: falling back to `backlog/` would split the backlog in two places.
+Everything in `../../../shared/backlog.md` and `../../../shared/ready.md` still holds (each entry starts from its case, what each field is for, when an entry is ready, write only what the maintainer said) except where entries are stored, which this file replaces. Use `gh`, signed in (`gh auth status`). If it isn't, or the repository has issues turned off, stop and tell the maintainer: falling back to `backlog/` would split the backlog in two places.
 
 ## Mapping
 
@@ -32,14 +32,14 @@ Nothing about the backlog is committed in this mode: the issue is the record.
 
 ## Operations
 
-- **Capture:** as in `backlog.md`, then `gh issue create --title "<title>" --body-file <file> --label <area>,<type>,<readiness>`, adding `--blocked-by <numbers>` when it has blockers and the relationship is available. Give the maintainer the link.
+- **Capture:** as in `../../../shared/backlog.md`, then `gh issue create --title "<title>" --body-file <file> --label <area>,<type>,<readiness>`, adding `--blocked-by <numbers>` when it has blockers and the relationship is available. Give the maintainer the link.
 - **Change readiness or blockers:** `gh issue edit <number> --add-label <readiness> --remove-label <the other>`; `--add-blocked-by` or `--remove-blocked-by <numbers>`.
-- **Check for duplicates:** `gh issue list --state all --search "<key words>"`. A closed issue is done or discarded (closed as not planned): handle it as `backlog.md` handles an implemented or a discarded entry.
+- **Check for duplicates:** `gh issue list --state all --search "<key words>"`. A closed issue is done or discarded (closed as not planned): handle it as `../../../shared/backlog.md` (Capture) handles an implemented or a discarded entry.
 - **List:** `gh issue list --state open --limit 200 --json number,title,labels`, grouped by area label, each with its number, type and readiness.
-- **What's next:** `gh issue list --state open --limit 200 --json number,title,labels,body,blockedBy,assignees`, then as `backlog.md` says, with each entry's open blockers as it defines them (An entry, Blocked by).
+- **What's next:** `gh issue list --state open --limit 200 --json number,title,labels,body,blockedBy,assignees`, then as `../../../shared/backlog.md` says, with each entry's open blockers as it defines them (An entry, Blocked by).
 - **Discard:** only on the maintainer's word: `gh issue close <number> --reason "not planned" --comment "<why discarded> (YYYY-MM-DD)"`.
 - **Clean up and reorganize:** as in `backlog.md`, plan first; moving entries between areas is a change of labels.
-- **A contributor's issue:** once the maintainer accepts it as an entry, add its area, type and readiness labels. It isn't copied anywhere: the issue is the entry. When it lacks the case, or the reason that stands in for it (`backlog.md`, Ready), ask for it in a comment, on the maintainer's OK to the text.
+- **A contributor's issue:** once the maintainer accepts it as an entry, add its area, type and readiness labels. It isn't copied anywhere: the issue is the entry. When it lacks the case, or the reason that stands in for it (`../../../shared/ready.md`), ask for it in a comment, on the maintainer's OK to the text.
 
 ## Migrate from the repository
 

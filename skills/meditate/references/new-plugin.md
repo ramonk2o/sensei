@@ -29,7 +29,7 @@ Most decisions depend on those of the groups above them.
 ## Writing
 
 - **`docs/principles.md`:** in the format of `../../prepare/references/principles.md`.
-- **`backlog/`:** the issues, one file each, in the format of `../../log/references/backlog.md` (The folder), numbered from 1 in build order:
+- **`backlog/`:** the issues, one file each, in the format of `../../../shared/backlog.md` (The folder), numbered from 1 in build order:
   - one entry per skill of the first version, labeled with its folder name and its readiness. Its Motivation is the skill's requests, its Acceptance criteria the good result for each, its Description the skill's purpose and scope, its Decisions what was settled for it (the borders, the invocation, the shared references it keeps), and its Blocked by the entries whose skill or component it reads;
   - a component of the first version that belongs to no single skill (a shared agent, a hook, a script) gets its own entry labeled `plugin`, numbered before the first entry that needs it, with that request as its Motivation;
   - the ideas for later come after those, labeled `plugin`, one entry each, with what was settled for them under Decisions.
