@@ -146,13 +146,14 @@ def main():
     context = (
         f"{plugin} {installed} is installed; {available} is available in the "
         f"'{marketplace}' marketplace. Updating changes the user's install, so it "
-        f"waits for the user's answer, asked before this request goes on. The update is "
+        f"waits for the user's answer, asked before any of this request's work, even "
+        f"in a skill that otherwise asks nothing. The update is "
         f"`claude plugin marketplace update {marketplace}`, then "
         f"`claude plugin update {plugin}@{marketplace}{scope_flag}`. The new version "
         f"applies only after the user runs /reload-plugins, which Claude can't run, so "
-        f"after updating, the request isn't carried on with {installed}: the user "
-        f"reloads and repeats it. If the user declines, the request goes on with "
-        f"{installed}, and this check doesn't run again in this session."
+        f"after updating, no part of the request is answered with {installed}: the "
+        f"user reloads and repeats it. If the user declines, the request goes on with "
+        f"{installed}, and the update isn't raised again in this session."
     )
     print(json.dumps({"hookSpecificOutput": {"hookEventName": hook, "additionalContext": context}}))
 
