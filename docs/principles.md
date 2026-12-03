@@ -29,7 +29,7 @@ description_chars: 300
 
 ## Judging a proposal
 
-1. Which case does it come from, and is it real or hypothetical? Or, for a change that doesn't alter how a skill answers or is made for the plugin's structure, which reason?
+1. Which case does it come from, and is it real or hypothetical? Or, for a change that doesn't alter how a skill answers, or that is made for the plugin's structure, which reason?
 2. Does it change behavior, or only wording?
 3. Does it conflict with a principle? If so, what should change: the proposal, the principle, or neither, as a true exception?
 4. Does it fit an existing skill, or does it need a new one?
