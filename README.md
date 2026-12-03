@@ -59,7 +59,7 @@ The best requests come from something that really happened: what you asked a ski
 
 ## You stay in charge
 
-Nothing is edited before you approve the plan, nothing is merged before you approve the change, and nothing is released before you approve the version. If a request isn't clear yet, sensei asks before it builds.
+Nothing is edited before you approve the plan, nothing is merged before you approve the change, and nothing is released before you approve the version. When you name several issues and ask to take them to main without stopping, that request approves those issues' plans and merges, and no other. If a request isn't clear yet, sensei asks before it builds.
 
 ## Under the hood
 
@@ -85,7 +85,7 @@ The names follow a dojo: you ask the sensei for **help**; you **spar** with a sk
   - the edit on a branch, reaching every sibling skill that states the same rule;
   - then checks, independent reviews, a test scaled to the change, the changelog entry and the merge.
 
-  It also judges issues and pull requests, audits consistency and recreates skills from old ones.
+  It also builds a batch of issues you name, one after another to main, judges issues and pull requests, audits consistency and recreates skills from old ones.
 - **help** presents sensei: the cycle, each skill and how to call it, and where to start in the current folder; it also answers what a term of the process means, and points to `/sensei:spar` when asked to judge a skill.
 - **spar**, run by hand as `/sensei:spar`, evaluates one skill made outside sensei, loose or in a plugin, with no setup: the check script and an independent review, judged by the plugin's principles or `train`'s writing guide, then what recreating it with sensei would change and the next step. It writes nothing.
 - **graduate** releases a version: number, checks, changelog, `plugin.json`, tag, push, and one zip per skill when your skills stand alone, or one zip of the whole plugin otherwise.

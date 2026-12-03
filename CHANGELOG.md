@@ -8,6 +8,10 @@ applied to how the skills behave.
 
 ## [Unreleased]
 
+### Added
+
+- train: when you name several issues and ask to take them to main without stopping, it builds them as a batch, one at a time in blocked-by order, each by a subagent on the issue's model tier with its own check, reviews and test, and merges each without asking for the plan or the merge. A point an issue didn't decide is decided and recorded in its pull request; what falls outside an issue's scope becomes a new issue; an issue that can't be finished is skipped with the ones it blocks; repeating the request doesn't redo merged issues. It ends with one report.
+
 ### Changed
 
 - train: before merging a pull request, it brings main into the branch, keeps both sides of a CHANGELOG.md conflict, runs the check script again and pushes, so a pull request merges cleanly after others reached main in parallel.

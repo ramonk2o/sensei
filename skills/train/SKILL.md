@@ -105,3 +105,5 @@ Read `references/modes.md` before starting:
 - a consistency audit of the plugin;
 - recreating a skill from an old one;
 - a change to something that isn't a skill (a hook, an agent, an MCP server, the target's principles).
+
+When the maintainer names several issues and asks to take them to main without stopping, read `references/batch.md` before starting: the request is the OK to each one's plan and merge.

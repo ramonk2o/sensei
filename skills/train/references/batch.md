@@ -1,0 +1,46 @@
+# A batch of issues
+
+When the maintainer names backlog issues, as a list or a range, and asks to take them to main without stopping (e.g. "build #210 to #212, open the pull requests and merge them, don't show me the plans"), `train` builds them as a batch. Only the issues named are in it: "all the ready ones" names none, so ask which. The request is the OK to each named issue's plan and merge, and to the steps that leave the machine for it (`pull-requests.md`). It covers no other issue, and every other part of the form still runs.
+
+## Before the first
+
+Read every named issue again (`../../log/references/issues.md`, Writing to issues; in `backlog/`, its file) and sort them:
+- **Done:** closed, or its file gone. Skip it: a repeated request doesn't redo it.
+- **Left out:** it needs clarification (`../../log/references/backlog.md`, Ready), or it has an open blocker that isn't in the batch, or it's taken by other work (An entry, Taken). Skip it and say why in the report.
+- **To build:** the rest, in blocked-by order (an issue after the ones in the batch that block it), and otherwise lowest number first. An issue with this work's branch (`<number>-…`) or assigned to the maintainer's account by an earlier run of the request is resumed from it, not left out as taken.
+
+## Each issue
+
+One at a time, in that order. Start a subagent on the issue's model (its Model tier in `../../log/references/models.md`; when the issue has none, the tier of its kind of change), so the batch's own context stays small. Brief it with:
+- the issue's number and the absolute path of `train`'s SKILL.md (SKILL.md, Before starting, says where sensei's files are);
+- that the maintainer already approved the plan and the merge, and that every other step runs: the branch from an up-to-date main and the claim, the sibling search, the changelog entry, the check, the reviews and the test for the issue's kind (SKILL.md, Kinds of change), and bringing main in before the merge (`pull-requests.md`);
+- what to do on the way (below), and to report back: the pull request, whether it merged, the check result, the reviews and tests run or approximated, the decisions taken, the new issues and what wasn't verified.
+
+Wait for its report before starting the next issue: each one starts from the main the previous one left.
+
+## On the way
+
+- **A point the issue didn't decide** is decided by judgment, and the decision goes into the pull request (with local merge, the merge message) and the report.
+- **Something outside the issue's scope** becomes a new backlog issue, written without asking (`../../log/references/backlog.md`, Operations, Capture), since the request chose new issues over questions. It isn't added to the batch.
+- **A review or test that can't run** as the form says (e.g. `claude -p` fails to authenticate) is approximated with a subagent given the same inputs, and the pull request and the report say so.
+- **An issue that can't be finished** (a test still failing after the fix rounds, a plan that doesn't hold, a conflict that `pull-requests.md` sends to the maintainer) isn't merged. In GitHub issues, it gets a comment saying why; when what's missing is a decision or other work, that becomes a new issue. Release its claim (SKILL.md, step 4), leaving its branch, so a repeated request tries again from it. It and the issues it blocks are skipped, and the rest go on.
+
+## Integration
+
+With pull requests, each issue's branch is pushed, its pull request opened and merged (`pull-requests.md`). With local merge, each is merged into the local main with `--no-ff`, and nothing is pushed.
+
+## The report
+
+At the end, one message: a table of every named issue, then what was decided, created and left unverified.
+
+```
+| Issue | PR   | Result                        |
+| #210  | #213 | on main                       |
+| #212  | —    | skipped: test failed → #217   |
+
+Decided without asking: …
+New issues: …
+Not verified: …
+```
+
+With local merge, the PR column holds the merge commit.
