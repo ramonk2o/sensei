@@ -33,7 +33,7 @@ Before listing them, say what the split is for (small pieces built one at a time
 
 Cut the understanding into as few issues as `train` can build one at a time, each in one run and one pull request:
 - **Vertical:** each issue gives something usable on its own once merged (a request the plugin now serves end to end, or what a later issue builds on), not one layer across many skills (every description, then every flow).
-- **Preparatory work first:** when there are several, what the others build on (a shared reference, a format, a rename) is done in an earlier issue, and they're Blocked by it.
+- **Preparatory work first:** when there are several, what the others build on (a file in `shared/`, a format, a rename) is done in an earlier issue, and they're Blocked by it.
 - **Old and new forms:** when several skills move from one form to another (a format, a path, a field) and can't all move in one pull request, expand, migrate, contract. One issue adds the new form beside the old, then one per skill, or per few skills, moves them to it, and a last one removes the old form, so the plugin works after every merge.
 - **Each issue** is an entry in the format of `../../shared/backlog.md`: its case, or the reason that stands in for it, as the Motivation, the behavior wanted as the Description, its Acceptance criteria, the Decisions settled for it, Blocked by (only the issues it needs done first) and its Model tier (`../../shared/models.md`).
 - **Ready:** check each one against `../../shared/ready.md`. One that fails goes back to step 2 for what it lacks, unless the user decides to leave it for later as needing clarification.

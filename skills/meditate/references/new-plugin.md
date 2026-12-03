@@ -23,7 +23,7 @@ Most decisions depend on those of the groups above them.
 **Principles:** read `../../../shared/principles-file.md` and settle them in its rounds.
 
 **First version and order:** which skills make the first version: the smallest set already useful to someone. The rest become ideas for later, since what the first version teaches may move their borders. Then the first version's build order:
-1. **First:** the skill that answers the plugin's central request, or the one the others depend on (a shared reference, a format they read). It proves the plugin's idea while changing it is still cheap.
+1. **First:** the skill that answers the plugin's central request, or the one the others depend on (a file in `shared/`, a format they read). It proves the plugin's idea while changing it is still cheap.
 2. **Then by dependency and value:** what others need comes first; among the rest, what is useful to users soonest.
 
 ## Writing
