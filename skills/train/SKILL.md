@@ -41,14 +41,14 @@ When in doubt between two kinds, take the heavier one and say so. A skill that o
 ## The form
 
 ### 1. The real case
-Start from what happened: what the skill was asked, what it did and what it should have done, best from the conversation or an excerpt. What counts as a case, what stands in for one (an account that holds the request in the user's words, the maintainer's decision to go without, or only the reason), and how to ask for what's missing are in `../log/references/backlog.md`, Ready. A hypothetical case is said in the plan and the commit message, since the first real case can overturn it. An impression ("it's off", "improve it") isn't a case: a change built on one becomes rework, so step 2 says no. For a new skill or a rewrite, the case is as `references/modes.md` says. A backlog entry holds its case (read an issue as `../log/references/issues.md` says, Writing to issues), and an audit finding is its own.
+Start from what happened: what the skill was asked, what it did and what it should have done, best from the conversation or an excerpt. What counts as a case, what stands in for one (an account that holds the request in the user's words, the maintainer's decision to go without, or only the reason), and how to ask for what's missing are in `../../shared/ready.md`. A hypothetical case is said in the plan and the commit message, since the first real case can overturn it. An impression ("it's off", "improve it") isn't a case: a change built on one becomes rework, so step 2 says no. For a new skill or a rewrite, the case is as `references/modes.md` says. A backlog entry holds its case (read an issue as `../log/references/issues.md` says, Writing to issues), and an audit finding is its own.
 
 ### 2. Ready?
-For a request with no entry, look first for an open entry it matches, as `../log/references/backlog.md` says (Operations, Capture; in GitHub issues, `../log/references/issues.md`, Check for duplicates). When one matches, name it and ask whether the request is that entry; on yes, merge them as Capture says and go on from the entry.
+For a request with no entry, look first for an open entry it matches, as `../../shared/backlog.md` says (Operations, Capture; in GitHub issues, `../log/references/issues.md`, Check for duplicates). When one matches, name it and ask whether the request is that entry; on yes, merge them as Capture says and go on from the entry.
 
-For a backlog entry, look first for open blockers (`../log/references/backlog.md`, An entry, Blocked by). An open blocker ends this step without starting `meditate`: name the open blockers and point to the entry that file's What's next proposes instead. Go on despite one only on the maintainer's explicit word (e.g. the blocker is done but its issue isn't closed), and record the exception in the plan. A taken entry (same file, An entry, Taken) is handled the same way: say by which branch or assignee. A claim you're resuming (its branch, or one the maintainer says is this work's) isn't taken: go on from it.
+For a backlog entry, look first for open blockers (`../../shared/backlog.md`, An entry, Blocked by). An open blocker ends this step without starting `meditate`: name the open blockers and point to the entry that file's What's next proposes instead. Go on despite one only on the maintainer's explicit word (e.g. the blocker is done but its issue isn't closed), and record the exception in the plan. A taken entry (same file, An entry, Taken) is handled the same way: say by which branch or assignee. A claim you're resuming (its branch, or one the maintainer says is this work's) isn't taken: go on from it.
 
-Then ask whether it needs clarification (`../log/references/backlog.md`, Ready, for an entry or a request with no entry).
+Then ask whether it needs clarification (`../../shared/ready.md`, for an entry or a request with no entry).
 - **Ready:** go on. A small request that's ready needs no entry and doesn't pass through `meditate`.
 - **Needs clarification:** say what it lacks, then start `meditate` on it, which settles it and splits it into issues `train` builds one at a time.
 
@@ -65,11 +65,11 @@ Present one message with:
 Edit only after an explicit OK to this plan.
 
 ### 4. Edit on a branch
-- **Branch:** create one named after the change (e.g. `deck-duration-question`), from an up-to-date main. For a backlog entry, start the name with its number (`7-deck-duration-question`) and claim the entry (`../log/references/backlog.md`, An entry, Taken): in `backlog/` the branch is the claim; in GitHub issues, assign the issue to yourself. If the work stops without a merge, release the claim as that entry says.
+- **Branch:** create one named after the change (e.g. `deck-duration-question`), from an up-to-date main. For a backlog entry, start the name with its number (`7-deck-duration-question`) and claim the entry as `../../shared/backlog.md` says (An entry, Taken), which also says how to release it if the work stops without a merge.
 - **Writing:** follow `references/writing.md` and the target's principles; where they differ, the principles win. A new skill or a rewrite starts minimal (`references/modes.md`).
 - **Siblings:** change every sibling the plan listed.
 - **Changelog:** add the entry under `[Unreleased]` in the same edit (`../log/references/changelog.md`).
-- **Backlog:** if the change came from a backlog entry, remove it (`../log/references/backlog.md`); in GitHub issues, close it with `Closes #<number>` in the pull request or the merge message (`../log/references/issues.md`).
+- **Backlog:** if the change came from a backlog entry, it leaves the backlog as `../../shared/backlog.md` says (Operations, Done).
 
 The plan is closed once approved. A sibling the search missed, which only has to restate the approved rule, is changed on the branch and reported. If writing shows the plan itself must change (a rule that can't be stated as planned, a sibling whose rule conflicts), stop and reopen it with the maintainer.
 

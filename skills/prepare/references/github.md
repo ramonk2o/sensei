@@ -28,7 +28,7 @@ Say the recommendation and its reason in step 7's review, like the other facts, 
 
 ## The readiness labels
 
-With the backlog in issues, `ready` and `needs-clarification` must exist, since each issue carries one (`../../log/references/backlog.md`, Ready). Step 7 lists those `gh label list` lacks (both, for a repository about to be created), with these descriptions; step 8 creates them once the repository exists and before any issue, with `gh label create <name> --color <color> --description "<description>"`:
+With the backlog in issues, `ready` and `needs-clarification` must exist, since each issue carries one (`../../../shared/ready.md`). Step 7 lists those `gh label list` lacks (both, for a repository about to be created), with these descriptions; step 8 creates them once the repository exists and before any issue, with `gh label create <name> --color <color> --description "<description>"`:
 
 | Label | Color | Description |
 |---|---|---|
