@@ -7,7 +7,7 @@ Switch to an up-to-date main; with pull requests, create a short branch from it 
 ## A new skill or a rewrite
 
 - **The case (step 1):** the concrete requests the skill must serve, in its users' words, and what a good result looks like for each. In a rewrite they include the case behind each old rule worth keeping, real or hypothetical as step 1 says: a rule with no case stays out, unless the maintainer explicitly keeps it.
-- **The draft (step 4):** write it as `writing.md` says (A new skill starts minimal), then, before the commit, run the cold reader on the plan's requests (`testing.md`, A new skill or a rewrite), so the text is reinforced where it fails.
+- **The draft (step 4):** write it as `editing.md` says (A new skill starts minimal), then, before the commit, run the cold reader on the plan's requests (`testing.md`, A new skill or a rewrite), so the text is reinforced where it fails.
 
 ## A contributor's issue or pull request
 
@@ -24,7 +24,7 @@ When the backlog lives in GitHub issues, an issue the maintainer accepts becomes
 
 Draft the reply in the repository's documents language (English by default). Publish nothing (comment, label, close, merge) without the maintainer's OK to that exact text and action.
 
-An accepted pull request still goes through the form from step 3: the plan lists the siblings its change must reach, then come the checks, the reviews and the test for its kind. When it lacks a changelog entry or misses a sibling, add a commit on top of it with what's missing. Bring it in the way the project integrates (local merge with `--no-ff`, or `pull-requests.md`), keeping its author. The project's commit-author rule applies only to commits made here.
+An accepted pull request still goes through the form from step 3: the plan lists the siblings its change must reach, then come the checks, the reviews and the test for its kind. When it lacks a changelog entry or misses a sibling, add a commit on top of it with what's missing. Bring it in the way the project integrates (local merge with `--no-ff`, or `../../../shared/pull-requests.md`, from step 3), keeping its author. A fix commit, or the merge of main, added on top of it goes to its branch only when the contributor allowed edits from maintainers; otherwise, ask them for it in a comment, on the maintainer's OK to the text. The project's commit-author rule applies only to commits made here.
 
 ## Consistency audit
 

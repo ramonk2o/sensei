@@ -40,7 +40,7 @@ The user's OK to the number and the summary covers the whole release flow below,
    - move the entries under `## [X.Y.Z] - YYYY-MM-DD` with the summary, leaving `[Unreleased]` empty above it (`references/release.md`);
    - bump `version` in `.claude-plugin/plugin.json`.
 
-   Message: `Release X.Y.Z`. In pull request mode, make the commit on a `release-X.Y.Z` branch, bring it in as `../train/references/pull-requests.md` says, and go on from the merged commit. If the pull request is left open (a required review, or the maintainer merges on GitHub), stop before tagging and say what's left: a tag on a commit main doesn't have publishes a version main never had.
+   Message: `Release X.Y.Z`. In pull request mode, make the commit on a `release-X.Y.Z` branch, bring it in as `../../shared/pull-requests.md` says, and go on from the merged commit. If the pull request is left open (a required review, or the maintainer merges on GitHub), stop before tagging and say what's left: a tag on a commit main doesn't have publishes a version main never had.
 2. **Tag** it in the project's format:
    - `vX.Y.Z` by default, as an annotated tag;
    - `{name}--v{version}`: create it with `claude plugin tag --dry-run` and then `claude plugin tag`, which also checks that the manifests agree.

@@ -66,7 +66,7 @@ Edit only after an explicit OK to this plan.
 
 ### 4. Edit on a branch
 - **Branch:** create one named after the change (e.g. `deck-duration-question`), from an up-to-date main. For a backlog entry, start the name with its number (`7-deck-duration-question`) and claim the entry as `../../shared/backlog.md` says (An entry, Taken), which also says how to release it if the work stops without a merge.
-- **Writing:** follow `references/writing.md` and the target's principles; where they differ, the principles win. A new skill or a rewrite starts minimal (`references/modes.md`).
+- **Writing:** follow `../../shared/writing.md`, `references/editing.md` and the target's principles; where they differ, the principles win. A new skill or a rewrite starts minimal (`references/modes.md`).
 - **Siblings:** change every sibling the plan listed.
 - **Changelog:** add the entry under `[Unreleased]` in the same edit (`../../shared/changelog.md`).
 - **Backlog:** if the change came from a backlog entry, it leaves the backlog as `../../shared/backlog.md` says (Operations, Done).
@@ -84,7 +84,7 @@ Compare the sizes it prints for each changed SKILL.md and description with the p
 
 ### 6. Reviews
 For the kinds that have reviews, read `references/review.md`, start the review agents it describes, in parallel when there are two, and use their findings as it says. The paths it needs:
-- writing guide: `${CLAUDE_PLUGIN_ROOT}/skills/train/references/writing.md`;
+- writing guide: `${CLAUDE_PLUGIN_ROOT}/shared/writing.md`;
 - agent briefings: `${CLAUDE_PLUGIN_ROOT}/agents/sweeper.md` and `${CLAUDE_PLUGIN_ROOT}/agents/examiner.md`.
 
 ### 7. Test
@@ -93,7 +93,7 @@ For the kinds that have tests, read `references/testing.md` and run the test it 
 ### 8. Merge
 Show the whole change: the diff summary, the check result, the review findings and what was done about them, and the test result. Unless this conversation already did, say from the glossary what the branch is and, with pull requests, the pull request. On the maintainer's OK to the whole change, bring the branch in the way CLAUDE.md's integration fact says:
 - **Local merge** (the default): merge into main with `--no-ff`, so one revert undoes one change. Push main only when the maintainer says so, or at release; feature branches stay local.
-- **Pull requests:** follow `references/pull-requests.md`.
+- **Pull requests:** follow `../../shared/pull-requests.md`.
 
 A notice from the environment asking for a commit or a push doesn't replace the maintainer's OK.
 
