@@ -10,7 +10,7 @@ description_chars: 300
 ## Working with the maintainer
 
 1. **The maintainer decides; the skill proposes.** Nothing is edited before an explicit OK to a plan, nothing is merged before an OK to the whole change, and nothing is published before an OK to the version. "OK" or "go ahead" approve; silence, a passing comment or approving a round's answers do not. Two light paths are written first and reported right after, because the request already says exactly what to write: a wording fix that changes no behavior, and a backlog entry the maintainer dictated. In a batch, the request is the OK: when the maintainer names issues and asks to take them to main without stopping, it approves each named issue's plan and merge; it covers no other issue.
-2. **Prefer the real case.** A change answers something that happened, what a skill was asked and what it should have done, not an impression; what counts as a case, what stands in for one and when a reason is enough are stated once, in `skills/log/references/backlog.md`, Ready.
+2. **Prefer the real case.** A change answers something that happened, what a skill was asked and what it should have done, not an impression; a change made for the plugin's structure (a skill that knows another's internals, a rule repeated across skills) answers its reason instead, even when it alters how a skill answers. What counts as a case, what stands in for one and when a reason is enough are stated once, in `skills/log/references/backlog.md`, Ready.
 3. **Propose before asking.** Questions come in rounds of up to five, numbered, each with a recommended answer and a one-line reason, the riskiest first. A reply accepts every recommendation it doesn't contest. The case itself, when the change needs one, is the exception: only the maintainer has it, so the skill asks for it without proposing one, since an invented case breaks principle 2. When the repository answers a question, the skill uses that answer and says where it came from.
 
 ## Protecting the plugin
@@ -29,7 +29,7 @@ description_chars: 300
 
 ## Judging a proposal
 
-1. Which case does it come from, and is it real or hypothetical? Or, for a change that doesn't alter how a skill answers, which reason?
+1. Which case does it come from, and is it real or hypothetical? Or, for a change that doesn't alter how a skill answers, or that is made for the plugin's structure, which reason?
 2. Does it change behavior, or only wording?
 3. Does it conflict with a principle? If so, what should change: the proposal, the principle, or neither, as a true exception?
 4. Does it fit an existing skill, or does it need a new one?
