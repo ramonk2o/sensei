@@ -15,6 +15,8 @@ applied to how the skills behave.
 
 ### Changed
 
+- The glossary moves to `shared/glossary.md`, a folder at the plugin's root for content several skills use, and every skill points there; its Model tier entry points to the tiers table instead of listing the tiers. No skill answers a request differently.
+- The check script checks the pointers in a plugin's `shared/` files and accepts pointers into `shared/` from skills and references, each resolving from the file that names it; a branch that changes `shared/` needs a changelog entry.
 - meditate and log: a change that needs only its reason gets its behavior framed by what each skill involved holds, states or points to after it, and which kind of request gets a different answer, without inventing a request; its acceptance criteria are yes-or-no statements about the text. A change made for the plugin's structure takes the type `debt`, even when it alters how a skill answers.
 - meditate, train and log: the rule on when a change needs a case, and when its reason is enough, is stated in one place, `log`'s backlog format (Ready), and the others point to it, as does principle 2; no skill answers a request differently.
 - meditate, train and log: a change made for the plugin's structure (a skill that knows another's internals, a rule repeated across skills) needs only its reason, not a case, even when it alters how a skill answers; a reason that names a task still asks for the case. The case is asked for at most once: when you say there is none, that is recorded as your decision and not asked again. Principle 2 and the principles `prepare` writes say the same.

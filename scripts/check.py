@@ -132,7 +132,7 @@ def read_limits(places, args):
 
 # ---------- checks ----------
 
-REF_RE = re.compile(r"(?<![\w/.-])((?:(?:\.\./)+[\w-]+/)?(?:references|scripts|assets|agents)/[\w./-]*[\w-]\.[a-z]{1,5})")
+REF_RE = re.compile(r"(?<![\w/.-])((?:(?:\.\./)+(?:[\w-]+/){0,2})?(?:references|scripts|assets|agents|shared)/[\w./-]*[\w-]\.[a-z]{1,5})")
 
 
 def check_skill(skill_md, limits, rel, plugin=None):
@@ -168,6 +168,10 @@ def check_skill(skill_md, limits, rel, plugin=None):
             if (base / ref).exists():
                 continue
             if plugin is not None and (plugin / ref).exists():
+                if ref.startswith("shared/"):
+                    fixed = os.path.relpath(plugin / ref, base)
+                    err(f"{src}: names {ref}, which resolves only from the plugin's root; "
+                        f"from this file it's {fixed}")
                 continue
             if here is not None and (folder / ref).exists():
                 fixed = os.path.relpath(os.path.normpath(folder / ref), here)
@@ -185,7 +189,22 @@ def check_skill(skill_md, limits, rel, plugin=None):
             "tokens": tokens, "path": where, "manual": fm.get("disable-model-invocation") == "true"}
 
 
+def check_shared(plugin, rel):
+    """The plugin's shared/ folder: content several skills use. Each pointer resolves from its own file."""
+    for md in sorted((plugin / "shared").glob("**/*.md")):
+        for ref in sorted(set(REF_RE.findall(md.read_text(encoding="utf-8")))):
+            if "<" in ref or "*" in ref or (md.parent / ref).exists():
+                continue
+            if (plugin / ref).exists():
+                fixed = os.path.relpath(plugin / ref, md.parent)
+                err(f"{rel(md)}: names {ref}, which resolves only from the plugin's root; "
+                    f"from this file it's {fixed}")
+            else:
+                err(f"{rel(md)}: names {ref}, which doesn't exist")
+
+
 def check_skills(plugin, limits, rel):
+    check_shared(plugin, rel)
     sdir = plugin / "skills"
     if not sdir.is_dir():
         return []
@@ -320,7 +339,7 @@ def check_git(root):
     if branch and main and branch != main and branch != "HEAD":
         diff = run(["git", "diff", "--name-only", f"{main}...HEAD"], root)
         files = diff.stdout.split() if diff and diff.returncode == 0 else []
-        plugin_parts = ("skills/", "agents/", "hooks/", "commands/", ".mcp.json", ".claude-plugin/")
+        plugin_parts = ("skills/", "shared/", "agents/", "hooks/", "commands/", ".mcp.json", ".claude-plugin/")
         touches_plugin = any(any(part in f for part in plugin_parts) for f in files)
         touches_log = any(f.endswith("CHANGELOG.md") for f in files)
         if touches_plugin and not touches_log:
