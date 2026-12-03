@@ -21,6 +21,8 @@ In Claude Code, run:
 
 Sensei also needs `git` and Python 3 on your computer.
 
+The first time a sensei skill runs in a session, sensei checks its marketplace for a newer version. When there is one, Claude asks whether to update before going on; after an update, run `/reload-plugins` and repeat your request. Up to date or offline, nothing is said.
+
 ## Where to start
 
 Pick the line that describes you:
