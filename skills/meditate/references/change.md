@@ -28,4 +28,4 @@ Write the issues where the CLAUDE.md's Backlog fact says, as `log` does: in the 
 
 ## Next step
 
-Build the first issue with no open blocker with `train` (e.g. "let's build #12"), on its tier's model (`../../log/references/models.md`). `log` shows what's next.
+Build the first issue with no open blocker with `train` (e.g. "let's build #12"), on its tier's model (`../../log/references/models.md`). To take several to main without stopping, name them to `train` as a batch (e.g. "build #12 to #14 and merge each"). `log` shows what's next.
