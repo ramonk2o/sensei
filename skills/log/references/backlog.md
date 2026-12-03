@@ -79,7 +79,7 @@ A project may still keep its backlog in one `BACKLOG.md` at the root: `## <area>
 ## Operations
 
 - **Capture:** when the maintainer states an idea, a bug or a debt, write it as a new entry.
-  - When the case, or the reason that stands in for it, is missing, ask for it as Ready says, in one or two short questions at most.
+  - When the case, or the reason that stands in for it, is missing, ask for it as Ready says; for the case, in one or two short questions at most.
   - "Just note it" skips the questions.
   - Look first for a similar entry, including discarded ones. If one exists, show it and ask whether to merge, with the entry as it would read: the new account joins its Motivation, its request quoted whole, and readiness is set again. A yes is the OK to write it, in an issue's body too.
 - **List:** by area, each entry's number, title, type and readiness. Give details only when asked.
