@@ -10,6 +10,7 @@ applied to how the skills behave.
 
 ### Added
 
+- The first time a sensei skill runs in a session, typed or chosen by Claude, sensei checks the marketplace it was installed from for a newer version; when there is one, Claude asks whether to update before doing the request, and on yes updates it and asks you to run `/reload-plugins` and repeat the request. Up to date, offline or declined, the request goes on with nothing said, and the check doesn't run again in that session.
 - train: when you name several issues and ask to take them to main without stopping, it builds them as a batch, one at a time in blocked-by order, each by a subagent on the issue's model tier with its own check, reviews and test, and merges each without asking for the plan or the merge. A point an issue didn't decide is decided and recorded in its pull request; what falls outside an issue's scope becomes a new issue; an issue that can't be finished is skipped with the ones it blocks; repeating the request doesn't redo merged issues. It ends with one report.
 
 ### Changed
