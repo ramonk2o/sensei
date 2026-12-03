@@ -35,7 +35,7 @@ Nothing about the backlog is committed in this mode: the issue is the record.
 `gh issue list --state all --search "<key words>"`. Capture's search for a similar entry (`backlog.md`) covers closed issues too, and a closed issue is done or discarded (closed as not planned, with the reason in a comment):
 - **Open:** show it and ask whether to merge, as Capture says.
 - **Discarded:** show it with its reason and ask whether it comes back. On yes, reopen it (`gh issue reopen <number>`) and merge the new account into its body as Capture says; on no, nothing is written.
-- **Done:** the change already exists. Link the issue and the pull request or commit that closed it (`gh issue view <number> --comments`), say so, and write nothing. If the maintainer says it still happens or is wanted differently, that is a new case: write a new issue whose Motivation names the done one (`#<number>`) and what it left out.
+- **Done:** the change already exists (when it covers only part of the idea, treat the rest as a new case, below). Link the issue and the pull request or commit that closed it (`gh issue view <number> --comments`), say so, and write nothing. If the maintainer says it still happens or is wanted differently, that is a new case: write a new issue whose Motivation names the done one (`#<number>`) and what it left out.
 
 ## A contributor's issue
 
