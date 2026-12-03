@@ -15,7 +15,7 @@ When the CLAUDE.md doesn't name sensei, say that `/sensei:prepare` sets the proj
 
 The case comes first: the rest depends on it.
 - **The case,** or the reason that stands in for it: what counts, and when, is in `../../log/references/backlog.md`, Ready. For a new skill, it is the requests the skill must serve and the good result for each.
-- **The behavior wanted:** what each skill involved does after the change, for each request of the case.
+- **The behavior wanted:** what each skill involved does after the change, for each request of the case. With only a reason, what each skill involved holds, states or points to after the change and, when answers change, which kind of request gets a different answer and how, without inventing a request; the criteria for it are in `../../log/references/backlog.md`, Acceptance criteria.
 - **The border:** what the change leaves out and, when scope moves between skills, which requests fall on each side.
 - **Skills:** for a new skill, a scope that moves, or a reference several skills will share, also settle what applies of the Skills group in `new-plugin.md` (What to settle): the split, the folder and borders, the invocation, which skill keeps a shared reference.
 - **Principles:** a change that goes against one of the project's principles is a design decision. Name the principle and recommend a way out, weighed as `../../train/references/conflicts.md` says.

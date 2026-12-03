@@ -10,7 +10,7 @@ The entries live in GitHub issues when the project's CLAUDE.md gives them as its
 - **Type:**
   - `idea`: new behavior.
   - `bug`: a skill does something wrong; the Description says how to reproduce it.
-  - `debt`: a change that keeps behavior, such as trimming, reorganizing or aligning skills.
+  - `debt`: a change made for the plugin rather than for a request it answers: one that keeps behavior, such as trimming, reorganizing or aligning skills, or one made for the plugin's structure even when it alters how a skill answers.
 - **Area:** the skill's folder name, or `plugin` for whatever spans the plugin (README, principles, manifests, tooling).
 - **Readiness:** `ready` or `needs-clarification` (Ready).
 - **Body:**
@@ -36,7 +36,7 @@ The entries live in GitHub issues when the project's CLAUDE.md gives them as its
 
 - **Fields:** Motivation and Description are always present. Omit any other field with nothing to say.
 - **Motivation** is the case, condensed: the request, what happened, what should have happened; for a skill not built yet, the concrete requests the skill must serve. Quote every request whole, since the tests run on it, and condense the rest to key phrases. When the case, or a request in it, is only the maintainer's account of what happened, with no conversation or excerpt, or a request they expect, mark it "(hypothetical)", since the first real case can overturn what's built on it. With no case at all, write "No case recorded". A change that needs no case (Ready) records `Reason: <the maintainer's words>` instead.
-- **Acceptance criteria:** what a good result looks like for each request of the case, or another way to tell the change works.
+- **Acceptance criteria:** what a good result looks like for each request of the case, or another way to tell the change works. With only a reason, they're statements about the text that a cold reader can answer yes or no, e.g. "deck points to outline's reference instead of restating its steps".
 - **Blocked by:** the entries that must be done before this one. An **open blocker** is one of them not done yet:
   - in GitHub issues, an open issue in the entry's blocked-by relationship (`gh issue view <number> --json blockedBy`); the body's field counts only where `issues.md`'s Mapping says the relationship isn't available;
   - in `backlog/`, an entry named in the field whose file exists with `status: open`.
