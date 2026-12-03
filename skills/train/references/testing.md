@@ -7,7 +7,7 @@ A skill is read by a model whose failures its author can't see from inside the c
 The cold reader tests what happens once the skill is running; the trigger suite below tests only whether it starts. A new skill or a full rewrite gets both, the cold reader first, so the description is tested on a flow that already works. Use one case per main path of the skill; for a new skill or a rewrite, the plan's requests are the cases (below).
 
 Start a fresh agent with no access to this conversation, on the session's model. When the target's principles name a weaker model its users run, start it on that one if the session can choose an agent's model. Give it only:
-- every changed file of the skill and its SKILL.md, changed or not (most contradictions are between a SKILL.md and a reference), and the rest of what the model running it has on the case's path (`writing.md`, One source), as the case's project has it. Nothing more: a file the text doesn't send the model to would hide a gap where the text relies on it;
+- every changed file of the skill and its SKILL.md, changed or not (most contradictions are between a SKILL.md and a reference), and the rest of what the model running it has on the case's path (`../../../shared/writing.md`, Lean, One source), as the case's project has it. Nothing more: a file the text doesn't send the model to would hide a gap where the text relies on it;
 - the case's request, in the words the case quotes, with any material the user gave;
 - the question: "Following only these files, what do you do with this request, step by step? Where did you have to guess, or could two readings lead you to different results? Name only the gaps that change or could change what you do."
 
@@ -21,9 +21,9 @@ A behavior change also runs each request, or with no request each acceptance cri
 
 ### A new skill or a rewrite
 
-The cold reader runs in step 4, on the minimal draft (`writing.md`, A new skill starts minimal), before the commit and the reviews, so they judge the reinforced text:
+The cold reader runs in step 4, on the minimal draft (`editing.md`, A new skill starts minimal), before the commit and the reviews, so they judge the reinforced text:
 - Start one cold reader per request in the plan, in parallel.
-- Only a failed request earns text, written as `writing.md` says (Fix the case, not the example).
+- Only a failed request earns text, written as `editing.md` says (Fix the case, not the example).
 - Rerun only the requests that failed. After the second round, show the maintainer what still fails and let them decide.
 
 In step 7 the cold reader runs again only when a review fix changed what the skill does or a cut removed text. A skill that arrives already written (a contributor's pull request) gets its cold reader in step 7, on the text as it is.

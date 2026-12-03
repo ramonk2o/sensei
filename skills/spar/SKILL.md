@@ -19,7 +19,7 @@ Talk to the user in their language, in plain words: explain a term of the proces
 ## 2. The criteria
 
 - **In a plugin** (the skill's folder is `<plugin>/skills/<name>/`, with a `.claude-plugin/` folder in `<plugin>`) whose folder or repository root has `docs/principles.md`: those principles, with the limits of their `sensei:limits` block.
-- **Otherwise:** `train`'s writing guide, `${CLAUDE_PLUGIN_ROOT}/skills/train/references/writing.md`.
+- **Otherwise:** the plugin's writing guide, `${CLAUDE_PLUGIN_ROOT}/shared/writing.md`.
 
 Without a limits block, use the default limits: 4000 tokens for SKILL.md and 300 characters for the description (`--skill-tokens 4000 --description-chars 300`). Never sensei's own `docs/principles.md`: they govern sensei's skills, not the user's.
 
@@ -33,7 +33,7 @@ Start the agent `sensei:examiner` with a message that holds only:
 - **Base:** none. Files to read in full: every file in the skill's folder.
 - **Siblings:** the SKILL.md of every other skill in its plugin, or none.
 - **Principles:** the path from step 2, or "none: judge by the writing guide". When step 2 uses the default limits, add them, in numbers.
-- **Writing guide:** `${CLAUDE_PLUGIN_ROOT}/skills/train/references/writing.md`.
+- **Writing guide:** `${CLAUDE_PLUGIN_ROOT}/shared/writing.md`.
 - **Scope map:** step 3's output.
 
 When the skill has siblings, start `sensei:sweeper` at the same time, with the same message without the writing guide. Add nothing about what you think of the skill: the review is worth more for not knowing it. If the agents aren't available, start a general agent with the same message, prefixed by the body of `${CLAUDE_PLUGIN_ROOT}/agents/examiner.md` (or `sweeper.md`) without its frontmatter.

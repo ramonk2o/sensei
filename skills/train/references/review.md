@@ -2,7 +2,7 @@
 
 Two read-only agents review a change. Neither sees the conversation or the plan, so neither is anchored on the reasoning that produced the text:
 - **sweeper** checks cohesion: leftovers, contradictions, redundancy, drift between siblings, broken references, inconsistent terms, vague instructions and scope overlap.
-- **examiner** checks architecture: whether the skill is well built, against the target's principles and `train`'s writing guide, and lists the sentences that can be cut.
+- **examiner** checks architecture: whether the skill is well built, against the target's principles and the writing guide (`../../../shared/writing.md`), and lists the sentences that can be cut.
 
 Which kinds of change get which review is in SKILL.md's "Kinds of change" table.
 
