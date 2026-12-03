@@ -8,6 +8,10 @@ applied to how the skills behave.
 
 ## [Unreleased]
 
+### Changed
+
+- train: before merging a pull request, it brings main into the branch, keeps both sides of a CHANGELOG.md conflict, runs the check script again and pushes, so a pull request merges cleanly after others reached main in parallel.
+
 ## [2.0.1] - 2026-11-28
 
 The check script's release mode now passes right after the release commit.
