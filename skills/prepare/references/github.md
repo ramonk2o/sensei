@@ -35,11 +35,11 @@ With the backlog in issues, `ready` and `needs-clarification` must exist, since 
 | `ready` | `0e8a16` | A change plan can be written from this issue |
 | `needs-clarification` | `fbca04` | Something is missing before a change can be planned from this issue |
 
-A label that exists stays as it is, whatever its color or description. The area and type labels are created when first used (`../../log/references/issues.md`). `gh label create` writes to the repository, so it asks (`settings.md`).
+A label that exists stays as it is, whatever its color or description. The area and type labels are created when first used (`../../../shared/issues.md`, Mapping). `gh label create` writes to the repository, so it asks (`settings.md`).
 
 ## Moving the backlog to issues
 
-When the backlog goes to issues and `backlog/` or BACKLOG.md has entries (a `meditate` plan, or an older backlog), show in step 7 the list of issues to create, as `../../log/references/issues.md` says (Migrate from the repository). A BACKLOG.md's entries are first converted as `backlog.md` says. In step 8, migrate after the CLAUDE.md, the settings and the labels, and switch the Backlog fact as `backlog.md` says. Take a `meditate` plan's name, purpose and skills from the entries before they're removed.
+When the backlog goes to issues and `backlog/` or BACKLOG.md has entries (a `meditate` plan, or an older backlog), show in step 7 the list of issues to create, as `migrate.md` says. A BACKLOG.md's entries are first converted as `backlog.md` says. In step 8, migrate after the CLAUDE.md, the settings and the labels, and switch the Backlog fact as `backlog.md` says. Take a `meditate` plan's name, purpose and skills from the entries before they're removed.
 
 ## Setup's own commit
 

@@ -7,7 +7,7 @@ The plugin exists, and the change is planned here and built by `train`, one issu
 Read:
 - the project's CLAUDE.md, for its facts (the documents' language, where the backlog lives), and its `docs/principles.md`;
 - the skills the change touches, and every other skill or listing (README, manifests) that states the same rule: search for its key terms;
-- the backlog entries about it, including any the change came from. In GitHub issues, find them and read them as `../../log/references/issues.md` says (Operations, Check for duplicates; Writing to issues).
+- the backlog entries about it, including any the change came from. In GitHub issues, find them and read them as `../../../shared/issues.md` says (Check for duplicates; Writing to issues).
 
 When the CLAUDE.md doesn't name sensei, say that `/sensei:prepare` sets the project up for `train`, which builds the issues. While it gives no Backlog fact, they go to `backlog/`.
 
@@ -22,7 +22,7 @@ The case comes first: the rest depends on it.
 
 ## Writing
 
-Write the issues where the CLAUDE.md's Backlog fact says, as `log` does: in the format of `../../../shared/backlog.md`, and through `../../log/references/issues.md` (Operations) when they live in GitHub issues. In issues, say before the OK that they're visible to everyone who can see the repository once created.
+Write the issues where the CLAUDE.md's Backlog fact says, as `log` does: in the format of `../../../shared/backlog.md`, and through `../../../shared/issues.md` and `../../log/references/issues.md` (Operations) when they live in GitHub issues. In issues, say before the OK that they're visible to everyone who can see the repository once created.
 - **An entry the change came from** becomes one of the issues, rewritten in place, so it keeps its number and discussion. When no issue matches it, discard it with "split into #…" as the reason.
 - **In `backlog/`,** commit only the entry files, on the branch you're on ("Backlog: plan <the change>").
 
