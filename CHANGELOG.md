@@ -15,6 +15,7 @@ applied to how the skills behave.
 ### Changed
 
 - meditate, train and log: the rule on when a change needs a case, and when its reason is enough, is stated in one place, `log`'s backlog format (Ready), and the others point to it, as does principle 2; no skill answers a request differently.
+- meditate, train and log: a change made for the plugin's structure (a skill that knows another's internals, a rule repeated across skills) needs only its reason, not a case, even when it alters how a skill answers; a reason that names a task still asks for the case. The case is asked for at most once: when you say there is none, that is recorded as your decision and not asked again. Principle 2 and the principles `prepare` writes say the same.
 - train: before merging a pull request, it brings main into the branch, keeps both sides of a CHANGELOG.md conflict, runs the check script again and pushes, so a pull request merges cleanly after others reached main in parallel.
 
 ## [2.0.1] - 2026-11-28
