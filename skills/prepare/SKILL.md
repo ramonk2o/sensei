@@ -41,7 +41,7 @@ Propose only what's missing:
 - `.claude-plugin/marketplace.json`, named after the plugin, with an entry whose `source` is `./`, so the plugin installs from its own repository;
 - README (what it is, the skills, install, how it's built, contributing, license), drawn from the principles' opening and the backlog's entries when a plan exists, listing the skills as planned. Don't create the skills' folders: each one is built with `train`;
 - LICENSE (MIT unless the user says otherwise);
-- CHANGELOG.md, in the format of `../log/references/changelog.md`;
+- CHANGELOG.md, in the format of `../../shared/changelog.md`;
 - the backlog's home, and an existing BACKLOG.md's move into it: read `references/backlog.md`;
 - `docs/principles.md`.
 

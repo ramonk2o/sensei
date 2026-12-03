@@ -15,18 +15,18 @@ Talk to the user in their language, in plain words: explain a term of the proces
 - Read the project's CLAUDE.md for its documents language (for the changelog and commit messages; English if it names none), its tag format, its integration (local merge or pull requests), its commit rules and whether skills stand alone.
 - Switch to main and make sure it's clean and up to date with its remote, if it has one.
 - In pull request mode, list the open pull requests (`gh pr list --state open`).
-- Read `CHANGELOG.md` and `../log/references/changelog.md`.
+- Read `CHANGELOG.md` and `../../shared/changelog.md`.
 - If `[Unreleased]` is empty and the newest version's tag doesn't exist yet, that release stopped before tagging (a release pull request left open and merged since): say so and, on the user's OK, go on with that version from step 4.2. If the tag exists, say there is nothing to release, name the open pull requests, and stop.
 - If `[Unreleased]` has entries and pull requests are open, show them and ask whether to wait for them before releasing. Go on only on the maintainer's OK.
 
 ## 2. Check
 
-Run `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/check.py --release`. Fix failures through `train`, or for a changelog structure problem through `log`'s format, before going on. Don't release over a failure.
+Run `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/check.py --release`. Fix failures through `train`, or for a changelog structure problem through `log`, by the format in `../../shared/changelog.md`, before going on. Don't release over a failure.
 
 ## 3. Propose
 
 Show in one message:
-- **The number,** from the entries, by the rules in the changelog reference's "The version number", with the reason ("a new capability in deck: MINOR").
+- **The number,** from the entries, by the rules in `../../shared/changelog.md` (The version number), with the reason ("a new capability in deck: MINOR").
 - **The date:** today.
 - **The summary sentence** for the version's heading.
 - **The entries** that go into it.
@@ -37,7 +37,7 @@ The user's OK to the number and the summary covers the whole release flow below,
 ## 4. Release
 
 1. **Commit on main**, one commit:
-   - move the entries under `## [X.Y.Z] - YYYY-MM-DD` with the summary, leaving `[Unreleased]` empty above it (changelog reference, Release);
+   - move the entries under `## [X.Y.Z] - YYYY-MM-DD` with the summary, leaving `[Unreleased]` empty above it (`references/release.md`);
    - bump `version` in `.claude-plugin/plugin.json`.
 
    Message: `Release X.Y.Z`. In pull request mode, make the commit on a `release-X.Y.Z` branch, bring it in as `../train/references/pull-requests.md` says, and go on from the merged commit. If the pull request is left open (a required review, or the maintainer merges on GitHub), stop before tagging and say what's left: a tag on a commit main doesn't have publishes a version main never had.

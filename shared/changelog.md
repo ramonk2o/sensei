@@ -1,6 +1,6 @@
 # CHANGELOG.md format
 
-`CHANGELOG.md`, at the repository root, records what changed in each version for the people who use the plugin. It follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), with [Semantic Versioning](https://semver.org/spec/v2.0.0.html) applied to how the skills behave. `train` writes entries with this file; `graduate` moves them at release; `log` answers direct requests.
+`CHANGELOG.md`, at the repository root, records what changed in each version for the people who use the plugin. It follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), with [Semantic Versioning](https://semver.org/spec/v2.0.0.html) applied to how the skills behave. `train` writes entries with this file; `graduate` moves them at release (`../skills/graduate/references/release.md`); `log` answers direct requests.
 
 ## The file
 
@@ -50,13 +50,3 @@ The number lives in `.claude-plugin/plugin.json` only, unless the project's CLAU
 ## Conflicts after parallel branches
 
 Two branches that both add to `[Unreleased]` conflict there. Keep both sets of entries, merge them into one list per group, keep the groups in the order above, and make sure no group heading is repeated. Run sensei's check script afterwards.
-
-## Release
-
-At release (`graduate`):
-1. Move every `[Unreleased]` entry under `## [X.Y.Z] - YYYY-MM-DD` (today's date), keeping the groups.
-2. Add the summary sentence under the heading.
-3. Leave `## [Unreleased]` empty above it.
-4. Update the links at the end of the file, if it has them:
-   - `[Unreleased]` compares the new tag with HEAD;
-   - the new version compares the previous tag with the new one.

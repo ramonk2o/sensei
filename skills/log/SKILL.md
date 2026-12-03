@@ -12,14 +12,14 @@ Two records describe a plugin over time, like a training log: what is left to pr
 | `backlog/`, or GitHub issues | What may come: ideas, bugs and debt, each from its case | future |
 | `CHANGELOG.md` | What changed in each version, for the plugin's users | past |
 
-The skills themselves are the present: they say how the plugin works today, so no other document repeats them. `meditate`, `train` and `graduate` don't load this skill. They read the formats directly, the backlog's from `../../shared/` and the changelog's from `references/`, so each format has one owner and every reader writes the same way.
+The skills themselves are the present: they say how the plugin works today, so no other document repeats them. `meditate`, `train` and `graduate` don't load this skill. They read the formats directly, the backlog's and the changelog's from `../../shared/`, so each format has one owner and every reader writes the same way.
 
 Talk to the maintainer in their language, in plain words: explain a term of the process the first time it comes up (`../../shared/glossary.md`) and name a principle by what it says, not by its number. Write the files in English, unless the project's CLAUDE.md names another language for its documents.
 
 ## Before writing
 
 - For the backlog, read `../../shared/backlog.md` (the format, Capture, What's next), `../../shared/ready.md` (when an entry is ready) and `references/backlog.md` (List, Discard, Clean up). When CLAUDE.md gives GitHub issues as its Backlog fact, read `../../shared/issues.md` (the mapping, writing to issues) and `references/issues.md` (its operations) too: the entries live there instead of `backlog/`.
-- For CHANGELOG.md, read `references/changelog.md`.
+- For CHANGELOG.md, read `../../shared/changelog.md`.
 - Read the current entry or file before changing it.
 - If a file follows another structure, don't rewrite it on your own. Show how it differs, propose the alignment and wait for the OK. Until then, follow the structure that's there.
 

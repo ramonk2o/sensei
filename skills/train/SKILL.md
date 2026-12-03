@@ -58,7 +58,7 @@ Present one message with:
 - **Why:** the case, and the root it points to, not just the example.
 - **Principle touched:** which of the target's principles the change touches, quoting what each says. If it goes against one, read `references/conflicts.md` and propose a way out as it says.
 - **Siblings that state this rule:** search the whole repository for the rule's key terms and for the skill's name (`grep -rn`), and list every other file that must change in the same branch. That includes other skills that state the rule, the README and the manifests when names or scope change, and the "leaves out" opening of each sibling when scope moves. Say what you searched for. "None" is an answer only after the search.
-- **Effect on the version** (`../log/references/changelog.md`, The version number).
+- **Effect on the version** (`../../shared/changelog.md`, The version number).
 - **Size effect:** how many tokens each SKILL.md and how many characters each description gains or loses, estimated, and, before text is added, what can be removed instead.
 - **Sample text:** for a new rule or section, the actual wording, so the maintainer judges text, not a description of it.
 
@@ -68,7 +68,7 @@ Edit only after an explicit OK to this plan.
 - **Branch:** create one named after the change (e.g. `deck-duration-question`), from an up-to-date main. For a backlog entry, start the name with its number (`7-deck-duration-question`) and claim the entry as `../../shared/backlog.md` says (An entry, Taken), which also says how to release it if the work stops without a merge.
 - **Writing:** follow `references/writing.md` and the target's principles; where they differ, the principles win. A new skill or a rewrite starts minimal (`references/modes.md`).
 - **Siblings:** change every sibling the plan listed.
-- **Changelog:** add the entry under `[Unreleased]` in the same edit (`../log/references/changelog.md`).
+- **Changelog:** add the entry under `[Unreleased]` in the same edit (`../../shared/changelog.md`).
 - **Backlog:** if the change came from a backlog entry, it leaves the backlog as `../../shared/backlog.md` says (Operations, Done).
 
 The plan is closed once approved. A sibling the search missed, which only has to restate the approved rule, is changed on the branch and reported. If writing shows the plan itself must change (a rule that can't be stated as planned, a sibling whose rule conflicts), stop and reopen it with the maintainer.
