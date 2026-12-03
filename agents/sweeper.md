@@ -27,7 +27,7 @@ Read the change with `git diff <base>` (when the base is "none", read every list
    - inside a file;
    - between a SKILL.md and its references, which is the most common kind;
    - between a skill and the principles.
-3. **Redundancy.** The same rule stated twice in one skill, where the copies can drift, or a sibling restating what this skill owns. When the principles require skills to stand alone, a shared rule written in each skill isn't redundancy. Instead, check that every copy says the same thing.
+3. **Redundancy.** The same rule stated twice in one skill, where the copies can drift, or a sibling restating what this skill owns. When the principles require skills to stand alone, a shared rule written in each skill isn't redundancy. Instead, check that every copy says the same thing. Otherwise, a fact several skills use that is stated in each, or read from one skill's folder by the others, belongs once in the plugin's `shared/` folder.
 4. **Drift.** A rule the change altered that a sibling still states the old way. Search the plugin for the rule's key terms (`grep -rn`), not only the files you were given.
 5. **Broken references.** Every file, step, section or skill name the text points to must exist and be called the same way.
 6. **Inconsistent terms.** One thing called two names, or one name used for two things, across the changed files and their siblings.

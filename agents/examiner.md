@@ -35,7 +35,7 @@ Read the change with `git diff <base>` (when the base is "none", read every list
    - For a skill the model can invoke, does it name the sibling that takes neighboring requests, when one exists, without reciting the flow, and stay within the principles' length limit? For one only the user can invoke, is it one short line?
    - Name two or three concrete requests it would likely mishandle, if any.
 4. **Dependencies.**
-   - Does the skill rely on anything that may be missing: files outside its folder when the principles say skills stand alone, a tool or product named where the principles ask for capabilities, a sibling assumed to be installed?
+   - Does the skill rely on anything that may be missing: files outside its folder when the principles say skills stand alone, or a pointer into a sibling skill's folder where content several skills use belongs in `shared/`, a tool or product named where the principles ask for capabilities, a sibling assumed to be installed?
    - Does it say what happens when a dependency isn't there?
 5. **Principles.** Check the skill against each principle, citing the text. A conflict that changes what the skill does is a finding even if it looks deliberate: the maintainer decides.
 6. **The writing guide.**

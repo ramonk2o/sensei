@@ -7,7 +7,7 @@
 Settle the principles with the user in rounds, in the form of `rounds.md`. Before the first question, say what principles are and why they're settled now, from `glossary.md` (Principles). Cover:
 - what every skill does before writing;
 - how results are checked;
-- whether each skill stands alone (reads nothing outside its folder);
+- how skills share content: each stands alone (reads nothing outside its folder, so a shared rule is written in each), or what several use lives in the plugin's `shared/` folder and no skill reads another's folder;
 - the size limits;
 - the language rule.
 
