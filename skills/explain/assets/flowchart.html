@@ -1,4 +1,3 @@
-<!-- sensei explain: replace only the JSON inside #flow-data; the rest draws the chart. -->
 <style>
 .fc{--fg:#1f2328;--mut:#656d76;--line:#8c959f;--card:#f6f8fa;--bd:#d0d7de;--sel:#0969da;--loop:#cf222e;
 --skill:#ddf4ff;--skillb:#54aeff;--script:#fff8c5;--scriptb:#d4a72c;--agent:#fbefff;--agentb:#a475f9;--user:#dafbe1;--userb:#2da44e;
@@ -61,11 +60,11 @@ font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--fg);max-
   function h(tag, text, parent) { var e = document.createElement(tag); if (text != null) e.textContent = text; if (parent) parent.appendChild(e); return e; }
 
   // Edges: a step with no "next" flows to the next one in the list; an edge that goes back is a loop.
-  var fwd = [], loops = [];
+  var fwd = [], loops = [], bad = [];
   S.forEach(function (s, i) {
     var next = s.next || (S[i + 1] ? [{ to: S[i + 1].id }] : []);
     next.forEach(function (n) {
-      if (!by[n.to]) return;
+      if (!by[n.to]) { bad.push(s.id + " → " + n.to); return; }
       var e = { from: s.id, to: n.to, label: n.label || "" };
       (n.loop || idx[n.to] <= i ? loops : fwd).push(e);
     });
@@ -130,6 +129,7 @@ font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--fg);max-
     nodes[i] = g;
   });
 
+  if (bad.length) { var w = h("p", "Unknown step in next: " + bad.join(", "), card.parentNode); w.style.color = "var(--loop)"; card.parentNode.insertBefore(w, card); }
   var lg = document.getElementById("flow-legend");
   Object.keys(WHO).forEach(function (w) {
     var sp = h("span", null, lg), sw = h("i", null, sp);
