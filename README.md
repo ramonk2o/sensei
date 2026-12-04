@@ -133,7 +133,7 @@ The principles sensei follows, and the questions used to judge a proposed change
 
 Early and experimental (before 1.0). See [CHANGELOG.md](CHANGELOG.md).
 
-## Contributing
+## Reporting a problem
 
 If something doesn't work, open an issue at https://github.com/ramonk2o/sensei/issues. The most useful report is a real case: what you asked a skill, what it did and what it should have done.
 
