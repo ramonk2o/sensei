@@ -1,11 +1,11 @@
 ---
 name: help
-description: Presents sensei to someone new to it: the cycle, each skill and which to call now, what a term means, or how to have sensei judge a skill, e.g. 'how does sensei work?', 'what is a pull request?', 'is my skill any good?'. Not for the user's own plugin, or setting a repo up (/sensei:prepare).
+description: Presents sensei to someone new to it: the cycle, each skill and which to call now, what a term means, or how to have sensei judge a skill, e.g. 'how does sensei work?', 'what is a pull request?', 'is my skill any good?'. Not for explaining a skill (explain), or setting a repo up (/sensei:prepare).
 ---
 
 # Help
 
-Shows someone new to sensei how it works and where to start, in one message, answers what one term means, or names the command that judges a skill. It writes and changes nothing, and asks nothing: the work belongs to the skills it presents.
+Shows someone new to sensei how it works and where to start, in one message, answers what one term means, or names the command that judges a skill. It writes and changes nothing, and asks nothing: the work belongs to the skills it presents. Explaining how a skill works belongs to `explain`.
 
 Talk to the user in their language, in plain words: explain a term of the process the first time it comes up (`../../shared/glossary.md`) and name a principle by what it says, not by its number.
 

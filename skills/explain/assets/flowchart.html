@@ -1,0 +1,178 @@
+<style>
+.fc{--fg:#1f2328;--mut:#656d76;--line:#8c959f;--card:#f6f8fa;--bd:#d0d7de;--sel:#0969da;--loop:#cf222e;
+--skill:#ddf4ff;--skillb:#54aeff;--script:#fff8c5;--scriptb:#d4a72c;--agent:#fbefff;--agentb:#a475f9;--user:#dafbe1;--userb:#2da44e;
+font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--fg);max-width:780px;margin:0 auto;padding:12px 0}
+@media (prefers-color-scheme:dark){.fc{--fg:#e6edf3;--mut:#9198a1;--line:#7d8590;--card:#161b22;--bd:#30363d;--sel:#58a6ff;--loop:#ff7b72;
+--skill:#0c2d4a;--skillb:#388bfd;--script:#3a2f0b;--scriptb:#bb8009;--agent:#2d1b4e;--agentb:#a371f7;--user:#0f2d1a;--userb:#3fb950}}
+.fc svg{width:100%;height:auto;display:block}
+.fc .box{cursor:pointer;outline:none}
+.fc .box rect{stroke-width:1.5}
+.fc .box:hover rect,.fc .box:focus rect,.fc .box.on rect{stroke:var(--sel);stroke-width:3}
+.fc .box text{fill:var(--fg);font-size:12.5px;pointer-events:none}
+.fc .box .tag{fill:var(--mut);font-size:10.5px;letter-spacing:.04em;text-transform:uppercase}
+.fc .edge{fill:none;stroke:var(--line);stroke-width:1.6}
+.fc .edge.loop{stroke:var(--loop);stroke-dasharray:6 4}
+.fc .arrow{fill:var(--line)}.fc .arrow.loop{fill:var(--loop)}
+.fc .lbl{font-size:11px;fill:var(--mut);paint-order:stroke;stroke:Canvas;stroke-width:4px;stroke-linejoin:round}
+.fc .lbl.loop{fill:var(--loop)}
+.fc .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--mut);margin:0 0 8px}
+.fc .legend i{display:inline-block;width:11px;height:11px;border-radius:3px;border:1.5px solid;margin-right:5px;vertical-align:-1px}
+.fc .legend .lp{color:var(--loop)}
+.fc .card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:12px 16px;margin-top:10px}
+.fc .card h3{margin:0 0 6px;font-size:15px}
+.fc .card dl{margin:0;display:grid;grid-template-columns:max-content 1fr;gap:3px 12px}
+.fc .card dt{color:var(--mut)}.fc .card dd{margin:0}
+.fc .nav{display:flex;align-items:center;gap:10px;margin-top:10px}
+.fc .nav button{font:inherit;padding:4px 14px;border-radius:6px;border:1px solid var(--bd);background:var(--card);color:var(--fg);cursor:pointer}
+.fc .nav button:disabled{opacity:.4;cursor:default}
+.fc .nav span{color:var(--mut);font-size:12px}
+</style>
+<div class="fc" id="flow">
+  <div class="legend" id="flow-legend"></div>
+  <svg id="flow-svg" role="group" aria-label="Flowchart"></svg>
+  <div class="card" id="flow-card" aria-live="polite"></div>
+  <div class="nav"><button id="flow-prev">Previous</button><button id="flow-next">Next</button><span id="flow-count"></span></div>
+</div>
+<script type="application/json" id="flow-data">
+{"title":"example","steps":[
+{"id":"ask","who":"user","title":"Ask for the request","what":"The user states what they want.","out":"A request","fail":"Asks again","next":[{"to":"draft"}]},
+{"id":"draft","who":"skill","title":"Write a draft","what":"The skill writes a first version.","out":"A draft","fail":"Stops and says why","next":[{"to":"judge"}]},
+{"id":"judge","who":"agent","title":"Judge the draft","what":"An agent that never saw the conversation reads the draft.","out":"Pass or fail, with findings","fail":"Not clear in the skill's files","next":[{"to":"deliver","label":"pass"},{"to":"draft","label":"fail, once","loop":true},{"to":"stop","label":"fail twice"}]},
+{"id":"deliver","who":"skill","title":"Deliver","what":"The skill hands over the draft.","out":"The final text","fail":"Not clear in the skill's files","next":[]},
+{"id":"stop","who":"skill","title":"Stop and report","what":"The skill says what is still wrong.","out":"A report","fail":"Not clear in the skill's files","next":[]}
+]}
+</script>
+<script>
+(function () {
+  var D = JSON.parse(document.getElementById("flow-data").textContent), S = D.steps;
+  var NS = "http://www.w3.org/2000/svg";
+  var L = Object.assign({ skill: "The skill", script: "A script", agent: "An agent", user: "The user", back: "goes back to an earlier step",
+    who: "Who", what: "What happens", out: "What comes out", fail: "If it fails", goes: "Goes to", end: "End",
+    prev: "Previous", next: "Next", unknown: "Not clear in the skill's files", badnext: "Unknown step in next" }, D.labels || {});
+  var UNKNOWN = L.unknown, WHO = { skill: L.skill, script: L.script, agent: L.agent, user: L.user };
+  var svg = document.getElementById("flow-svg"), card = document.getElementById("flow-card");
+  var by = {}, idx = {};
+  S.forEach(function (s, i) { by[s.id] = s; idx[s.id] = i; });
+  function mk(tag, attrs, text, parent) {
+    var e = document.createElementNS(NS, tag);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (text != null) e.textContent = text;
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  function h(tag, text, parent) { var e = document.createElement(tag); if (text != null) e.textContent = text; if (parent) parent.appendChild(e); return e; }
+
+  // Edges: a step with no "next" flows to the next one in the list; an edge that goes back is a loop.
+  var fwd = [], loops = [], bad = [];
+  S.forEach(function (s, i) {
+    var next = s.next || (S[i + 1] ? [{ to: S[i + 1].id }] : []);
+    next.forEach(function (n) {
+      if (!by[n.to]) { bad.push(s.id + " → " + n.to); return; }
+      var e = { from: s.id, to: n.to, label: n.label || "" };
+      (n.loop || idx[n.to] <= i ? loops : fwd).push(e);
+    });
+  });
+
+  // Layers: the longest path along forward edges; branches of a fork share a row.
+  var layer = {}; S.forEach(function (s) { layer[s.id] = 0; });
+  for (var p = 0; p < S.length; p++) fwd.forEach(function (e) { layer[e.to] = Math.max(layer[e.to], layer[e.from] + 1); });
+  var rows = [];
+  S.forEach(function (s) { (rows[layer[s.id]] = rows[layer[s.id]] || []).push(s.id); });
+  rows = rows.filter(Boolean);
+
+  function lbl(x, y, text, cls, anchor, parent) {
+    var lines = [], cur = "";
+    String(text).split(/\s+/).forEach(function (w) { if ((cur + " " + w).trim().length > 22) { lines.push(cur); cur = w; } else cur = (cur + " " + w).trim(); });
+    lines.push(cur);
+    var tx = mk("text", { x: x, y: y - (lines.length - 1) * 6, "class": cls, "text-anchor": anchor }, null, parent);
+    lines.forEach(function (ln, i) { mk("tspan", { x: x, dy: i ? 13 : 0 }, ln, tx); });
+  }
+  var BW = 180, BH = 62, GX = 30, GY = 54, PAD = 12;
+  var maxN = Math.max.apply(null, rows.map(function (r) { return r.length; }));
+  var mainW = maxN * BW + (maxN - 1) * GX;
+  var gutter = loops.length ? 40 + loops.length * 22 + 130 : 0;
+  var W = PAD * 2 + mainW + gutter, H = PAD * 2 + rows.length * BH + (rows.length - 1) * GY;
+  svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+  var pos = {};
+  rows.forEach(function (r, ri) {
+    r.forEach(function (id, j) {
+      pos[id] = { cx: PAD + mainW / 2 + (j - (r.length - 1) / 2) * (BW + GX), y: PAD + ri * (BH + GY), layer: ri };
+    });
+  });
+
+  var defs = mk("defs", {}, null, svg);
+  [["a", "arrow"], ["al", "arrow loop"]].forEach(function (m) {
+    var mr = mk("marker", { id: "fc-" + m[0], viewBox: "0 0 10 10", refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: "auto-start-reverse" }, null, defs);
+    mk("path", { d: "M0 0L10 5L0 10z", "class": m[1] }, null, mr);
+  });
+
+  fwd.forEach(function (e) {
+    var a = pos[e.from], b = pos[e.to], x1 = a.cx, y1 = a.y + BH, x2 = b.cx, y2 = b.y;
+    var k = Math.max((y2 - y1) / 2, 20), shift = 0;
+    if (b.layer - a.layer > 1) shift = (a.cx >= PAD + mainW / 2 ? 1 : -1) * (BW * 0.75);
+    mk("path", { d: "M" + x1 + " " + y1 + "C" + (x1 + shift) + " " + (y1 + k) + " " + (x2 + shift) + " " + (y2 - k) + " " + x2 + " " + y2, "class": "edge", "marker-end": "url(#fc-a)" }, null, svg);
+    if (e.label) {
+      var t7 = 0.7, m = 1 - t7, c1x = x1 + shift, c1y = y1 + k, c2x = x2 + shift, c2y = y2 - k;
+      var bx = m * m * m * x1 + 3 * m * m * t7 * c1x + 3 * m * t7 * t7 * c2x + t7 * t7 * t7 * x2;
+      var by2 = m * m * m * y1 + 3 * m * m * t7 * c1y + 3 * m * t7 * t7 * c2y + t7 * t7 * t7 * y2;
+      var left = x2 < x1 - 1;
+      lbl(bx + (left ? -6 : 6), by2, e.label, "lbl", left ? "end" : "start", svg);
+    }
+  });
+  var right = PAD + mainW;
+  loops.forEach(function (e, i) {
+    var a = pos[e.from], b = pos[e.to], x1 = a.cx + BW / 2, y1 = a.y + BH / 2, x2 = b.cx + BW / 2, y2 = b.y + BH / 2;
+    var gx = right + 24 + i * 22;
+    mk("path", { d: "M" + x1 + " " + y1 + "C" + gx + " " + y1 + " " + gx + " " + y2 + " " + x2 + " " + y2, "class": "edge loop", "marker-end": "url(#fc-al)" }, null, svg);
+    if (e.label) lbl(gx + 6, (y1 + y2) / 2 + 4, e.label, "lbl loop", "start", svg);
+  });
+
+  function wrap(t) {
+    var words = String(t).split(/\s+/), lines = [""], max = 25;
+    words.forEach(function (w) { var l = lines[lines.length - 1]; if ((l + " " + w).trim().length <= max) lines[lines.length - 1] = (l + " " + w).trim(); else lines.push(w); });
+    if (lines.length > 2) { lines = lines.slice(0, 2); lines[1] = lines[1].slice(0, max - 1) + "…"; }
+    return lines;
+  }
+  var nodes = {};
+  S.forEach(function (s, i) {
+    var q = pos[s.id], who = WHO[s.who] ? s.who : "skill";
+    var g = mk("g", { "class": "box", tabindex: 0, role: "button", "aria-label": "Step " + (i + 1) + ": " + s.title }, null, svg);
+    mk("rect", { x: q.cx - BW / 2, y: q.y, width: BW, height: BH, rx: 9, style: "fill:var(--" + who + ");stroke:var(--" + who + "b)" }, null, g);
+    mk("text", { x: q.cx, y: q.y + 15, "text-anchor": "middle", "class": "tag" }, (i + 1) + " · " + who, g);
+    wrap(s.title).forEach(function (ln, j, all) { mk("text", { x: q.cx, y: q.y + (all.length > 1 ? 32 : 39) + j * 15, "text-anchor": "middle" }, ln, g); });
+    g.addEventListener("click", function () { show(i); });
+    g.addEventListener("keydown", function (ev) { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); show(i); } });
+    nodes[i] = g;
+  });
+
+  if (bad.length) { var w = h("p", L.badnext + ": " + bad.join(", "), card.parentNode); w.style.color = "var(--loop)"; card.parentNode.insertBefore(w, card); }
+  var lg = document.getElementById("flow-legend");
+  Object.keys(WHO).forEach(function (w) {
+    var sp = h("span", null, lg), sw = h("i", null, sp);
+    sw.style.background = "var(--" + w + ")"; sw.style.borderColor = "var(--" + w + "b)";
+    sp.appendChild(document.createTextNode(WHO[w]));
+  });
+  if (loops.length) { var l = h("span", "- - ▶ " + L.back, lg); l.className = "lp"; }
+
+  var cur = 0, prev = document.getElementById("flow-prev"), next = document.getElementById("flow-next");
+  prev.textContent = L.prev; next.textContent = L.next;
+  function show(i) {
+    cur = i;
+    S.forEach(function (_, j) { nodes[j].classList.toggle("on", j === i); });
+    var s = S[i];
+    card.textContent = "";
+    h("h3", (i + 1) + ". " + s.title, card);
+    var dl = h("dl", null, card);
+    var goes = (s.next || (S[i + 1] ? [{ to: S[i + 1].id }] : [])).filter(function (n) { return by[n.to]; })
+      .map(function (n) { return (n.label ? n.label + " → " : "") + by[n.to].title; }).join("; ") || L.end;
+    [[L.who, WHO[s.who] || WHO.skill], [L.what, s.what], [L.out, s.out], [L.fail, s.fail], [L.goes, goes]].forEach(function (r) {
+      h("dt", r[0], dl); h("dd", r[1] || UNKNOWN, dl);
+    });
+    prev.disabled = i === 0; next.disabled = i === S.length - 1;
+    document.getElementById("flow-count").textContent = (i + 1) + " / " + S.length;
+  }
+  prev.addEventListener("click", function () { if (cur > 0) show(cur - 1); });
+  next.addEventListener("click", function () { if (cur < S.length - 1) show(cur + 1); });
+  show(0);
+})();
+</script>
