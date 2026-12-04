@@ -12,6 +12,10 @@ applied to how the skills behave.
 
 - graduate: runs the release check on the release commit before tagging and pushing, on the `release-X.Y.Z` branch before it's pushed in pull request mode; when the check fails, nothing is tagged or pushed and the commit is redone. After bringing main into a pull request's branch, train, graduate and prepare run again the check each ran on its change, which each names where it commits, instead of an unnamed "check script".
 
+### Removed
+
+- Sensei no longer receives contributions: `train` stops offering to judge an issue or pull request from outside, `log` and the GitHub issues mapping drop a contributor's issue, and the changelog format no longer mentions a contributor's entry. The README's Contributing section becomes Reporting a problem, which asks to open an issue on GitHub. Your own issues and pull requests work as before.
+
 ## [2.1.0] - 2026-12-04
 
 `explain` is a new skill that shows how any skill works as a flowchart, sensei checks for a newer version the first time it runs in a session, and `train` can build several issues in one batch.

@@ -2,7 +2,7 @@
 
 What `prepare` writes in the two settings files (`SKILL.md`, steps 4 and 5):
 - **`.claude/settings.json`,** shared with everyone who clones the repository: the attribution and the permissions that allow and ask.
-- **`.claude/settings.local.json`,** personal to this machine and ignored by git: what is turned off. Turning a plugin off in the shared file would turn it off for every contributor, so it goes here. Create it only when something goes in it; never write it empty.
+- **`.claude/settings.local.json`,** personal to this machine and ignored by git: what is turned off. Turning a plugin off in the shared file would turn it off for everyone who clones the repository, so it goes here. Create it only when something goes in it; never write it empty.
 
 If a file exists, merge: keep every entry and add only what's missing, except the removals this file names.
 

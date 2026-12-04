@@ -34,7 +34,7 @@ Sensei's check script enforces the structure. When it fails here, fix the file b
 
 - **One change, one or two sentences, from the user's side:** what a skill now does, does differently or no longer does. Don't paste the rule itself: the skill holds it, and copies drift.
 - **Prefix** the entry with the skill's name when it affects only one skill (`deck: …`), or with all of them when it affects a few (`ai-prompt and ai-knowledge: …`). Entries about the whole plugin (README, principles, manifests, the skeleton) have no prefix.
-- **Every change users could notice gets an entry**, the maintainer's or a contributor's, in the same branch as the change. The commit that releases a version gets none.
+- **Every change users could notice gets an entry**, in the same branch as the change. The commit that releases a version gets none.
 - **Wording fixes** that don't change behavior go under Fixed only when a user could have noticed them (a wrong instruction, a broken example); a typo needs no entry.
 - Follow the file's existing wording style.
 

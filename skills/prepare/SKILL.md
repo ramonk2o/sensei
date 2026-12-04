@@ -67,7 +67,7 @@ Look at the skills available in this session, other than sensei's own. List thos
 - writing or improving skills;
 - managing a backlog or CHANGELOG;
 - releasing versions;
-- reviewing or judging changes to skills, or contributions to a skill plugin.
+- reviewing or judging changes to skills.
 
 Judge them by what they say they do, never by a fixed list of names. For each, propose turning it off for this project in the local file, as `references/settings.md` says for its kind (a prefixed skill alone, a whole plugin when all its skills conflict, a skill with no prefix), or leaving it and relying on the routing in CLAUDE.md. Recommend turning off one that claims writing or improving skills: its description competes with `train`'s on every change, and a setting holds where the routing may not. For the others, recommend one and say why.
 

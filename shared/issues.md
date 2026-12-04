@@ -1,6 +1,6 @@
 # Backlog in GitHub issues
 
-When the project's CLAUDE.md gives GitHub issues as its Backlog fact, the backlog lives in the repository's issues instead of `backlog/`. It shows what's wanted as it changes, without waiting for a merge, and a contributor's report is already in it. CHANGELOG.md stays a file, since it changes in the same commit as the skills.
+When the project's CLAUDE.md gives GitHub issues as its Backlog fact, the backlog lives in the repository's issues instead of `backlog/`. It shows what's wanted as it changes, without waiting for a merge. CHANGELOG.md stays a file, since it changes in the same commit as the skills.
 
 Everything in `backlog.md` and `ready.md` (this folder) still holds (each entry starts from its case, what each field is for, when an entry is ready, write only what the maintainer said) except where entries are stored, which this file replaces. Use `gh`, signed in (`gh auth status`). If it isn't, or the repository has issues turned off, stop and tell the maintainer: falling back to `backlog/` would split the backlog in two places. This file holds what every skill that reads or writes issues uses; the operations only `log` runs on them are in `../skills/log/references/issues.md`.
 
@@ -39,7 +39,3 @@ Nothing about the backlog is committed in this mode: the issue is the record.
 - **Open:** show it and ask whether to merge, as Capture says.
 - **Discarded:** show it with its reason and ask whether it comes back. On yes, reopen it (`gh issue reopen <number>`) and merge the new account into its body as Capture says; on no, nothing is written.
 - **Done:** the change already exists (when it covers only part of the idea, treat the rest as a new case, below). Link the issue and the pull request or commit that closed it (`gh issue view <number> --comments`), say so, and write nothing. If the maintainer says it still happens or is wanted differently, that is a new case: write a new issue whose Motivation names the done one (`#<number>`) and what it left out.
-
-## A contributor's issue
-
-Once the maintainer accepts it as an entry, add its area, type and readiness labels. It isn't copied anywhere: the issue is the entry. When it lacks the case, or the reason that stands in for it (`ready.md`), ask for it in a comment, on the maintainer's OK to the text.
