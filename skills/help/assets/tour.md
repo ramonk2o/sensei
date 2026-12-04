@@ -10,4 +10,5 @@
 | `log` | Notes ideas, bugs and debt, says what's next, keeps CHANGELOG.md | "note this idea for the deck skill", "what's next?" |
 | `graduate` | Releases a version: number, checks, tag, release zip | `/sensei:graduate` |
 | `spar` | Evaluates one skill made elsewhere, with no setup, and says how to bring it into sensei | `/sensei:spar` |
+| `explain` | Shows how any skill works as a clickable flowchart in the chat, plus a short text | "explain what skills/outline/SKILL.md does, step by step" |
 | `help` | This tour, or what a term means | `/sensei:help`, or "what is a pull request?" |

@@ -32,6 +32,7 @@ Pick the line that describes you:
 | Only an idea for some skills | Open an empty folder and run `/sensei:meditate` |
 | A folder with skills already | Open it and run `/sensei:prepare` |
 | One skill made elsewhere, and you want an opinion on it | Run `/sensei:spar` on it |
+| A skill you want to understand | Ask Claude to explain it, by name or path |
 | No idea how any of this works | Run `/sensei:help` for a short tour |
 
 ## The cycle
@@ -54,6 +55,7 @@ After `prepare`, you rarely need to type a command. Say what you want, and the r
 | "I want a new skill that turns meeting notes into tasks" | `train` builds it, or sends it to `meditate` first if it needs more thought |
 | "Note this idea: the deck skill could add speaker notes" | `log` adds it to your list of tasks |
 | "What's next?" | `log` shows the tasks that are ready |
+| "Explain how the deck skill works" | `explain` shows its steps, loops and forks as a clickable flowchart |
 
 Only three you run by hand: `/sensei:prepare` to set up a plugin, `/sensei:spar` to evaluate a skill made elsewhere, and `/sensei:graduate` to release a version.
 
@@ -69,7 +71,7 @@ This part is for those who want to know how sensei works inside.
 
 ### The skills in detail
 
-The names follow a dojo: you ask the sensei for **help**; you **spar** with a skill made elsewhere, **meditate** on a plugin or a change, **prepare** the repository, **train** each skill, **log** what is left and what was earned, **graduate** a version.
+The names follow a dojo: you ask the sensei for **help**; you **spar** with a skill made elsewhere, **explain** how a skill works, **meditate** on a plugin or a change, **prepare** the repository, **train** each skill, **log** what is left and what was earned, **graduate** a version.
 
 - **meditate** plans a new plugin from an idea, or a change to an existing one, before anything is built:
   - for a new plugin, who it serves, the concrete requests it must answer, its skills and their borders, and its principles, written to `docs/principles.md` for `prepare` to pick up;
@@ -89,6 +91,7 @@ The names follow a dojo: you ask the sensei for **help**; you **spar** with a sk
 
   It also builds a batch of issues you name, one after another to main, audits consistency and recreates skills from old ones.
 - **help** presents sensei: the cycle, each skill and how to call it, and where to start in the current folder; it also answers what a term of the process means, and points to `/sensei:spar` when asked to judge a skill.
+- **explain** shows how any skill works, named by its name, folder or SKILL.md path: it reads the skill and the agents, scripts and references it points to, and answers with a clickable flowchart in the chat (every step, who does it, every loop and fork; a click opens the step's card) plus a short text for what the chart doesn't show. Without an inline visual tool it saves an HTML file. It changes nothing.
 - **spar**, run by hand as `/sensei:spar`, evaluates one skill made outside sensei, loose or in a plugin, with no setup: the check script and an independent review, judged by the plugin's principles or `train`'s writing guide, then what recreating it with sensei would change and the next step. It writes nothing.
 - **graduate** releases a version: number, checks, changelog, `plugin.json`, tag, push, and one zip per skill when your skills stand alone, or one zip of the whole plugin otherwise.
 
