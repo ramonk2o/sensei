@@ -45,8 +45,11 @@ font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--fg);max-
 <script>
 (function () {
   var D = JSON.parse(document.getElementById("flow-data").textContent), S = D.steps;
-  var NS = "http://www.w3.org/2000/svg", UNKNOWN = "Not clear in the skill's files";
-  var WHO = { skill: "The skill", script: "A script", agent: "An agent", user: "The user" };
+  var NS = "http://www.w3.org/2000/svg";
+  var L = Object.assign({ skill: "The skill", script: "A script", agent: "An agent", user: "The user", back: "goes back to an earlier step",
+    who: "Who", what: "What happens", out: "What comes out", fail: "If it fails", goes: "Goes to", end: "End",
+    prev: "Previous", next: "Next", unknown: "Not clear in the skill's files", badnext: "Unknown step in next" }, D.labels || {});
+  var UNKNOWN = L.unknown, WHO = { skill: L.skill, script: L.script, agent: L.agent, user: L.user };
   var svg = document.getElementById("flow-svg"), card = document.getElementById("flow-card");
   var by = {}, idx = {};
   S.forEach(function (s, i) { by[s.id] = s; idx[s.id] = i; });
@@ -142,16 +145,17 @@ font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--fg);max-
     nodes[i] = g;
   });
 
-  if (bad.length) { var w = h("p", "Unknown step in next: " + bad.join(", "), card.parentNode); w.style.color = "var(--loop)"; card.parentNode.insertBefore(w, card); }
+  if (bad.length) { var w = h("p", L.badnext + ": " + bad.join(", "), card.parentNode); w.style.color = "var(--loop)"; card.parentNode.insertBefore(w, card); }
   var lg = document.getElementById("flow-legend");
   Object.keys(WHO).forEach(function (w) {
     var sp = h("span", null, lg), sw = h("i", null, sp);
     sw.style.background = "var(--" + w + ")"; sw.style.borderColor = "var(--" + w + "b)";
     sp.appendChild(document.createTextNode(WHO[w]));
   });
-  if (loops.length) { var l = h("span", "- - ▶ goes back to an earlier step", lg); l.className = "lp"; }
+  if (loops.length) { var l = h("span", "- - ▶ " + L.back, lg); l.className = "lp"; }
 
   var cur = 0, prev = document.getElementById("flow-prev"), next = document.getElementById("flow-next");
+  prev.textContent = L.prev; next.textContent = L.next;
   function show(i) {
     cur = i;
     S.forEach(function (_, j) { nodes[j].classList.toggle("on", j === i); });
@@ -160,8 +164,8 @@ font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--fg);max-
     h("h3", (i + 1) + ". " + s.title, card);
     var dl = h("dl", null, card);
     var goes = (s.next || (S[i + 1] ? [{ to: S[i + 1].id }] : [])).filter(function (n) { return by[n.to]; })
-      .map(function (n) { return (n.label ? n.label + " → " : "") + by[n.to].title; }).join("; ") || "End";
-    [["Who", WHO[s.who] || WHO.skill], ["What happens", s.what], ["What comes out", s.out], ["If it fails", s.fail], ["Goes to", goes]].forEach(function (r) {
+      .map(function (n) { return (n.label ? n.label + " → " : "") + by[n.to].title; }).join("; ") || L.end;
+    [[L.who, WHO[s.who] || WHO.skill], [L.what, s.what], [L.out, s.out], [L.fail, s.fail], [L.goes, goes]].forEach(function (r) {
       h("dt", r[0], dl); h("dd", r[1] || UNKNOWN, dl);
     });
     prev.disabled = i === 0; next.disabled = i === S.length - 1;
