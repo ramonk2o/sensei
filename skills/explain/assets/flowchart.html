@@ -77,10 +77,17 @@ font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--fg);max-
   S.forEach(function (s) { (rows[layer[s.id]] = rows[layer[s.id]] || []).push(s.id); });
   rows = rows.filter(Boolean);
 
+  function lbl(x, y, text, cls, anchor, parent) {
+    var lines = [], cur = "";
+    String(text).split(/\s+/).forEach(function (w) { if ((cur + " " + w).trim().length > 22) { lines.push(cur); cur = w; } else cur = (cur + " " + w).trim(); });
+    lines.push(cur);
+    var tx = mk("text", { x: x, y: y - (lines.length - 1) * 6, "class": cls, "text-anchor": anchor }, null, parent);
+    lines.forEach(function (ln, i) { mk("tspan", { x: x, dy: i ? 13 : 0 }, ln, tx); });
+  }
   var BW = 180, BH = 62, GX = 30, GY = 54, PAD = 12;
   var maxN = Math.max.apply(null, rows.map(function (r) { return r.length; }));
   var mainW = maxN * BW + (maxN - 1) * GX;
-  var gutter = loops.length ? 40 + loops.length * 22 + 70 : 0;
+  var gutter = loops.length ? 40 + loops.length * 22 + 130 : 0;
   var W = PAD * 2 + mainW + gutter, H = PAD * 2 + rows.length * BH + (rows.length - 1) * GY;
   svg.setAttribute("viewBox", "0 0 " + W + " " + H);
   var pos = {};
@@ -101,14 +108,20 @@ font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--fg);max-
     var k = Math.max((y2 - y1) / 2, 20), shift = 0;
     if (b.layer - a.layer > 1) shift = (a.cx >= PAD + mainW / 2 ? 1 : -1) * (BW * 0.75);
     mk("path", { d: "M" + x1 + " " + y1 + "C" + (x1 + shift) + " " + (y1 + k) + " " + (x2 + shift) + " " + (y2 - k) + " " + x2 + " " + y2, "class": "edge", "marker-end": "url(#fc-a)" }, null, svg);
-    if (e.label) mk("text", { x: (x1 + x2) / 2 + shift * 0.75 + 6, y: (y1 + y2) / 2 + 4, "class": "lbl" }, e.label, svg);
+    if (e.label) {
+      var t7 = 0.7, m = 1 - t7, c1x = x1 + shift, c1y = y1 + k, c2x = x2 + shift, c2y = y2 - k;
+      var bx = m * m * m * x1 + 3 * m * m * t7 * c1x + 3 * m * t7 * t7 * c2x + t7 * t7 * t7 * x2;
+      var by2 = m * m * m * y1 + 3 * m * m * t7 * c1y + 3 * m * t7 * t7 * c2y + t7 * t7 * t7 * y2;
+      var left = x2 < x1 - 1;
+      lbl(bx + (left ? -6 : 6), by2, e.label, "lbl", left ? "end" : "start", svg);
+    }
   });
   var right = PAD + mainW;
   loops.forEach(function (e, i) {
     var a = pos[e.from], b = pos[e.to], x1 = a.cx + BW / 2, y1 = a.y + BH / 2, x2 = b.cx + BW / 2, y2 = b.y + BH / 2;
     var gx = right + 24 + i * 22;
     mk("path", { d: "M" + x1 + " " + y1 + "C" + gx + " " + y1 + " " + gx + " " + y2 + " " + x2 + " " + y2, "class": "edge loop", "marker-end": "url(#fc-al)" }, null, svg);
-    if (e.label) mk("text", { x: gx + 6, y: (y1 + y2) / 2 + 4, "class": "lbl loop" }, e.label, svg);
+    if (e.label) lbl(gx + 6, (y1 + y2) / 2 + 4, e.label, "lbl loop", "start", svg);
   });
 
   function wrap(t) {
