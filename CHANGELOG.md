@@ -8,6 +8,10 @@ applied to how the skills behave.
 
 ## [Unreleased]
 
+## [2.1.0] - 2026-12-04
+
+`explain` is a new skill that shows how any skill works as a flowchart, sensei checks for a newer version the first time it runs in a session, and `train` can build several issues in one batch.
+
 ### Added
 
 - explain: a new skill that shows how any skill works, named by its name, folder or SKILL.md path. It reads the skill and the agents, scripts and references it points to, and answers in your language with a clickable flowchart in the chat, drawn from a template with every step, who does it, every loop back and every fork, where a click opens the step's card and Previous and Next walk the steps, plus a short text for what the chart doesn't show. Without an inline visual tool it saves an HTML file and says where. It changes nothing in the skill or its project. `help`'s tour and README list it.
