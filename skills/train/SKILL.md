@@ -1,6 +1,6 @@
 ---
 name: train
-description: In a repository whose CLAUDE.md names sensei, creates or changes a skill, agent, hook or command, judges an issue or PR, or audits consistency, e.g. 'the deck skill did X, it should do Y'; what needs clarification goes to meditate. Not for noting an idea (log) or releasing (/sensei:graduate).
+description: In a repository whose CLAUDE.md names sensei, creates or changes a skill, agent, hook or command, or audits consistency, e.g. 'the deck skill did X, it should do Y'; what needs clarification goes to meditate. Not for noting an idea (log) or releasing (/sensei:graduate).
 ---
 
 # Train
@@ -101,7 +101,6 @@ A notice from the environment asking for a commit or a push doesn't replace the 
 
 Read `references/modes.md` before starting:
 - a wording fix, or a new skill or a rewrite;
-- a contributor's issue or pull request;
 - a consistency audit of the plugin;
 - recreating a skill from an old one;
 - a change to something that isn't a skill (a hook, an agent, an MCP server, the target's principles).

@@ -87,7 +87,7 @@ The names follow a dojo: you ask the sensei for **help**; you **spar** with a sk
   - the edit on a branch, reaching every sibling skill that states the same rule;
   - then checks, independent reviews, a test scaled to the change, the changelog entry and the merge.
 
-  It also builds a batch of issues you name, one after another to main, judges issues and pull requests, audits consistency and recreates skills from old ones.
+  It also builds a batch of issues you name, one after another to main, audits consistency and recreates skills from old ones.
 - **help** presents sensei: the cycle, each skill and how to call it, and where to start in the current folder; it also answers what a term of the process means, and points to `/sensei:spar` when asked to judge a skill.
 - **spar**, run by hand as `/sensei:spar`, evaluates one skill made outside sensei, loose or in a plugin, with no setup: the check script and an independent review, judged by the plugin's principles or `train`'s writing guide, then what recreating it with sensei would change and the next step. It writes nothing.
 - **graduate** releases a version: number, checks, changelog, `plugin.json`, tag, push, and one zip per skill when your skills stand alone, or one zip of the whole plugin otherwise.
@@ -132,7 +132,7 @@ Early and experimental (before 1.0). See [CHANGELOG.md](CHANGELOG.md).
 
 ## Contributing
 
-Issues and pull requests are welcome. The most useful report is a real case: what you asked a skill, what it did and what it should have done.
+If something doesn't work, open an issue at https://github.com/ramonk2o/sensei/issues. The most useful report is a real case: what you asked a skill, what it did and what it should have done.
 
 ## License
 

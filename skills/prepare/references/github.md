@@ -1,6 +1,6 @@
 # Pull requests, issues and the GitHub repository
 
-Where the repository lives sets two facts of the CLAUDE.md: the integration and where the backlog lives. On GitHub, pull requests keep each change reviewable on its own page, and issues show the backlog as it changes and take contributors' reports directly. Both need `gh` installed and signed in, so without it the project keeps local merge and the `backlog/` folder, which need nothing beyond git.
+Where the repository lives sets two facts of the CLAUDE.md: the integration and where the backlog lives. On GitHub, pull requests keep each change reviewable on its own page, and issues show the backlog as it changes and need no file in the repository. Both need `gh` installed and signed in, so without it the project keeps local merge and the `backlog/` folder, which need nothing beyond git.
 
 ## What step 1 reads
 
