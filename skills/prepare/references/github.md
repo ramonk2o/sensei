@@ -43,7 +43,7 @@ When the backlog goes to issues and `backlog/` or BACKLOG.md has entries (a `med
 
 ## Setup's own commit
 
-Setup's commit goes on main when the repository is new or the remote was just created. When it uses pull requests and main already exists on the remote, main only takes pull requests: start a `sensei-setup` branch (`git switch -c`, which carries the uncommitted changes), commit there and bring it in as `../../../shared/pull-requests.md` says, each step on the user's OK. The check its step 3 repeats is the one SKILL.md's step 8 ran on the working tree.
+Setup's commit goes on main when the repository is new or the remote was just created. When it uses pull requests and main already exists on the remote, main only takes pull requests: start a `sensei-setup` branch (`git switch -c`, which carries the uncommitted changes), commit there and bring it in as `../../../shared/pull-requests.md` says, each step on the user's OK. The check that file's step 3 repeats is the one SKILL.md's step 8 ran; a failure there in what setup wrote is fixed, one in an existing skill is reported as step 8 says.
 
 ## Re-running on a repository already set up
 
