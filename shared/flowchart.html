@@ -1,14 +1,15 @@
 <style>
-.fc{--fg:#1f2328;--mut:#656d76;--line:#8c959f;--card:#f6f8fa;--bd:#d0d7de;--sel:#0969da;--loop:#cf222e;
+.fc{--fg:#1f2328;--mut:#656d76;--line:#8c959f;--card:#f6f8fa;--bd:#d0d7de;--sel:#0969da;--loop:#cf222e;--chg:#bf3989;
 --skill:#ddf4ff;--skillb:#54aeff;--script:#fff8c5;--scriptb:#d4a72c;--agent:#fbefff;--agentb:#a475f9;--user:#dafbe1;--userb:#2da44e;
 font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--fg);max-width:780px;margin:0 auto;padding:12px 0}
-@media (prefers-color-scheme:dark){.fc{--fg:#e6edf3;--mut:#9198a1;--line:#7d8590;--card:#161b22;--bd:#30363d;--sel:#58a6ff;--loop:#ff7b72;
+@media (prefers-color-scheme:dark){.fc{--fg:#e6edf3;--mut:#9198a1;--line:#7d8590;--card:#161b22;--bd:#30363d;--sel:#58a6ff;--loop:#ff7b72;--chg:#f778ba;
 --skill:#0c2d4a;--skillb:#388bfd;--script:#3a2f0b;--scriptb:#bb8009;--agent:#2d1b4e;--agentb:#a371f7;--user:#0f2d1a;--userb:#3fb950}}
 .fc svg{width:100%;height:auto;display:block}
 .fc .box{cursor:pointer;outline:none}
 .fc .box rect{stroke-width:1.5}
 .fc .box:hover rect,.fc .box:focus rect,.fc .box.on rect{stroke:var(--sel);stroke-width:3}
 .fc .box text{fill:var(--fg);font-size:12.5px;pointer-events:none}
+.fc .chg{fill:none;stroke:var(--chg);stroke-width:3;pointer-events:none}
 .fc .box .tag{fill:var(--mut);font-size:10.5px;letter-spacing:.04em;text-transform:uppercase}
 .fc .edge{fill:none;stroke:var(--line);stroke-width:1.6}
 .fc .edge.loop{stroke:var(--loop);stroke-dasharray:6 4}
@@ -18,6 +19,7 @@ font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--fg);max-
 .fc .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--mut);margin:0 0 8px}
 .fc .legend i{display:inline-block;width:11px;height:11px;border-radius:3px;border:1.5px solid;margin-right:5px;vertical-align:-1px}
 .fc .legend .lp{color:var(--loop)}
+.fc .legend .cg i{width:8px;height:8px;border:3px solid var(--chg);border-radius:4px}
 .fc .stage{position:relative}
 .fc .pop{display:none;position:absolute;z-index:2;box-sizing:border-box;width:300px;max-width:100%;background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:12px 16px;box-shadow:0 6px 20px rgba(0,0,0,.18);font-size:13px}
 .fc .pop.open{display:block}
@@ -59,7 +61,7 @@ font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--fg);max-
   var NS = "http://www.w3.org/2000/svg";
   var L = Object.assign({ skill: "The skill", script: "A script", agent: "An agent", user: "The user", back: "goes back to an earlier step",
     who: "Who", what: "What happens", out: "What comes out", fail: "If it fails", goes: "Goes to", end: "End",
-    prev: "Previous", next: "Next", hint: "Click a step to see its details.", close: "Close", unknown: "Not clear in the skill's files", badnext: "Unknown step in next", chart: "Flowchart" }, D.labels || {});
+    prev: "Previous", next: "Next", hint: "Click a step to see its details.", close: "Close", unknown: "Not clear in the skill's files", badnext: "Unknown step in next", chart: "Flowchart", changed: "Changed" }, D.labels || {});
   var UNKNOWN = L.unknown, WHO = { skill: L.skill, script: L.script, agent: L.agent, user: L.user };
   var svg = document.getElementById("flow-svg"), card = document.getElementById("flow-card");
   svg.setAttribute("aria-label", L.chart);
@@ -148,7 +150,9 @@ font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--fg);max-
   var nodes = {};
   S.forEach(function (s, i) {
     var q = pos[s.id], who = WHO[s.who] ? s.who : "skill";
-    var g = mk("g", { "class": "box", tabindex: 0, role: "button", "aria-label": (i + 1) + ". " + WHO[who] + ": " + s.title }, null, svg);
+    // A changed step gets a ring around its box, drawn outside the box so the selection outline doesn't recolor it.
+    if (s.changed) mk("rect", { x: q.cx - BW / 2 - 5, y: q.y - 5, width: BW + 10, height: BH + 10, rx: 13, "class": "chg", "aria-hidden": "true" }, null, svg);
+    var g = mk("g", { "class": "box", tabindex: 0, role: "button", "aria-label": (i + 1) + ". " + WHO[who] + ": " + s.title + (s.changed ? " (" + L.changed + ")" : "") }, null, svg);
     mk("rect", { x: q.cx - BW / 2, y: q.y, width: BW, height: BH, rx: 9, style: "fill:var(--" + who + ");stroke:var(--" + who + "b)" }, null, g);
     mk("text", { x: q.cx, y: q.y + 15, "text-anchor": "middle", "class": "tag" }, String(i + 1), g);
     wrap(s.title).forEach(function (ln, j, all) { mk("text", { x: q.cx, y: q.y + (all.length > 1 ? 32 : 39) + j * 15, "text-anchor": "middle" }, ln, g); });
@@ -166,6 +170,7 @@ font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--fg);max-
     sp.appendChild(document.createTextNode(WHO[w]));
   });
   if (loops.length) { var l = h("span", "- - ▶ " + L.back, lg); l.className = "lp"; }
+  if (S.some(function (s) { return s.changed; })) { var c = h("span", null, lg); c.className = "cg"; h("i", null, c); c.appendChild(document.createTextNode(L.changed)); }
 
   // The popover sits beside the open step: to its right, to its left when there is no room,
   // below it (or above) when neither side has room, always kept inside the chart's area.

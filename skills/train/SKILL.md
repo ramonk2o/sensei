@@ -61,6 +61,7 @@ Present one message with:
 - **Effect on the version** (`../../shared/changelog.md`, The version number).
 - **Size effect:** how many tokens each SKILL.md and how many characters each description gains or loses, estimated, and, before text is added, what can be removed instead.
 - **Sample text:** for a new rule or section, the actual wording, so the maintainer judges text, not a description of it.
+- **Flowchart:** for a new skill, a rewrite, or a change that adds, removes or reorders a skill's steps or adds a loop or fork, the whole skill as it will work after the change, drawn as `../../shared/flowchart.md` says from this plan and, for what doesn't change, its current files; each step the change adds, moves or alters is `"changed": true`, none in a new skill or a rewrite.
 
 Edit only after an explicit OK to this plan.
 
