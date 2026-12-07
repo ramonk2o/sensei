@@ -13,6 +13,7 @@ applied to how the skills behave.
 - explain: its flowchart template, and how to fill and show it, move to the plugin's shared folder, so other sensei skills can draw a flow with it; the template can now mark a step as changed, with a ring around it and a legend entry in the reader's language. Explain's charts look as before.
 - explain: a click on a step opens its details in a popover beside it, instead of a card below the chart, so a long chart and the step's details stay in view together; the chart opens with a hint to click a step, and the hint and close labels follow the user's language.
 - graduate: runs the release check on the release commit before tagging and pushing, on the `release-X.Y.Z` branch before it's pushed in pull request mode; when the check fails, nothing is tagged or pushed and the commit is redone. After bringing main into a pull request's branch, train, graduate and prepare run again the check each ran on its change, which each names where it commits, instead of an unnamed "check script".
+- meditate, train and log: an improvement to something that already works (a preview, an option, a shorter path) needs only its reason, not a case, even when it changes how a skill answers; a bare "improve it" gets its reason asked for once, and a reason that names an answer that went wrong still asks for the case. Principle 2 says the same.
 
 ### Removed
 
