@@ -8,7 +8,7 @@ Most decisions depend on those of the groups above them.
 
 **Purpose and requests:**
 - **People and problem:** who will use the plugin, what is hard for them today, and how they cope without it.
-- **Requests:** two or three concrete requests for each kind of use, in the users' own words, and what a good result looks like for each. Both are the case: propose neither, only the shape of a request (who asks, in what situation). A request the user expects but hasn't seen made counts, marked hypothetical. A kind of use with no request at all can't make a ready entry: recommend leaving its skill for later (First version), with "No case recorded" as its Motivation and any request you suggest under its Open questions, unless the user explicitly decides to build it without one, which goes under its Decisions.
+- **Requests:** two or three concrete requests for each kind of use, in the users' own words, and what a good result looks like for each. Both are the case: propose neither, only the shape of a request (who asks, in what situation). A request the user expects but hasn't seen made counts, marked "(no excerpt)". A kind of use with no request at all can't make a ready entry: recommend leaving its skill for later (First version), with "No case recorded" as its Motivation and any request you suggest under its Open questions, unless the user explicitly decides to build it without one, which goes under its Decisions.
 - **Out of scope:** what the plugin deliberately doesn't do.
 - **Overlaps:** a fact to look up, not ask: the plugins installed in this session and Anthropic's official ones that already cover part of this ground. Name them, so the user decides what the plugin adds.
 

@@ -6,7 +6,7 @@ Switch to an up-to-date main; with pull requests, create a short branch from it 
 
 ## A new skill or a rewrite
 
-- **The case (step 1):** the concrete requests the skill must serve, in its users' words, and what a good result looks like for each. In a rewrite they include the case behind each old rule worth keeping, real or hypothetical as step 1 says: a rule with no case stays out, unless the maintainer explicitly keeps it.
+- **The case (step 1):** the concrete requests the skill must serve, in its users' words, and what a good result looks like for each. In a rewrite they include the case behind each old rule worth keeping, shown or told (`../../../shared/ready.md`): a rule with no case stays out, unless the maintainer explicitly keeps it.
 - **The draft (step 4):** write it as `editing.md` says (A new skill starts minimal), then, before the commit, run the cold reader on the plan's requests (`testing.md`, A new skill or a rewrite), so the text is reinforced where it fails.
 
 ## Consistency audit
