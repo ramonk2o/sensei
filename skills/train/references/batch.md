@@ -13,7 +13,7 @@ Read every named issue again (`../../../shared/issues.md`, Writing to issues; in
 
 One at a time, in that order. Start a subagent on the issue's model (its Model tier in `../../../shared/models.md`; when the issue has none, the tier of its kind of change), so the batch's own context stays small. Brief it with:
 - the issue's number and the absolute path of `train`'s SKILL.md (SKILL.md, Before starting, says where sensei's files are), and that it builds this one issue, not a batch;
-- that the maintainer already approved the plan and the merge, that a blocker merged earlier in the batch is done, and that every other step runs: the branch from an up-to-date main and the claim, the sibling search, the changelog entry, the check, the reviews and the test for the issue's kind (SKILL.md, Kinds of change), started by the subagent itself, and bringing main in before the merge (`../../../shared/pull-requests.md`);
+- that the maintainer already approved the plan and the merge, so the plan's flowchart isn't drawn, that a blocker merged earlier in the batch is done, and that every other step runs: the branch from an up-to-date main and the claim, the sibling search, the changelog entry, the check, the reviews and the test for the issue's kind (SKILL.md, Kinds of change), started by the subagent itself, and bringing main in before the merge (`../../../shared/pull-requests.md`);
 - what to do on the way (below), and to report back: the pull request, whether it merged, the check result, the reviews and tests run or approximated, the decisions taken, the new issues and what wasn't verified.
 
 The subagent handles what comes up on the way (below) and reports it. Wait for its report before starting the next issue: each one starts from the main the previous one left.
