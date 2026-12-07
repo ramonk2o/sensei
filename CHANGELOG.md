@@ -12,11 +12,16 @@ applied to how the skills behave.
 
 - explain: a click on a step opens its details in a popover beside it, instead of a card below the chart, so a long chart and the step's details stay in view together; the chart opens with a hint to click a step, and the hint and close labels follow the user's language.
 - graduate: runs the release check on the release commit before tagging and pushing, on the `release-X.Y.Z` branch before it's pushed in pull request mode; when the check fails, nothing is tagged or pushed and the commit is redone. After bringing main into a pull request's branch, train, graduate and prepare run again the check each ran on its change, which each names where it commits, instead of an unnamed "check script".
-- help and explain: a bare "help" no longer starts `help`, and a question on how sensei's skills differ (e.g. train or meditate) starts it more reliably, answered with its tour as before; `explain` starts more reliably when a skill is named only by its name.
+- meditate, train and log: an improvement to something that already works (a preview, an option, a shorter path) needs only its reason, not a case, even when it changes how a skill answers; a bare "improve it" gets its reason asked for once, and a reason that names an answer that went wrong still asks for the case. Principle 2 says the same.
 
 ### Removed
 
 - Sensei no longer receives contributions: `train` stops offering to judge an issue or pull request from outside, `log` and the GitHub issues mapping drop a contributor's issue, and the changelog format no longer mentions a contributor's entry. The README's Contributing section becomes Reporting a problem, which asks to open an issue on GitHub. Your own issues and pull requests work as before.
+
+### Fixed
+
+- help and explain: a bare "help" no longer starts `help`, and a question on how sensei's skills differ (e.g. train or meditate) starts it more reliably, answered with its tour as before; `explain` starts more reliably when a skill is named only by its name.
+- explain: in another language, no text of the chart stays in English: each step's box shows only its number, its color and the details still saying who does it, and the names a screen reader gives the chart and each step, and the warning for a link to a missing step, follow the user's language.
 
 ## [2.1.0] - 2026-12-04
 
