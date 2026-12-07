@@ -151,8 +151,8 @@ font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--fg);max-
     mk("rect", { x: q.cx - BW / 2, y: q.y, width: BW, height: BH, rx: 9, style: "fill:var(--" + who + ");stroke:var(--" + who + "b)" }, null, g);
     mk("text", { x: q.cx, y: q.y + 15, "text-anchor": "middle", "class": "tag" }, (i + 1) + " · " + who, g);
     wrap(s.title).forEach(function (ln, j, all) { mk("text", { x: q.cx, y: q.y + (all.length > 1 ? 32 : 39) + j * 15, "text-anchor": "middle" }, ln, g); });
-    g.addEventListener("click", function () { show(i); });
-    g.addEventListener("keydown", function (ev) { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); show(i); } });
+    g.addEventListener("click", function () { show(i, true); });
+    g.addEventListener("keydown", function (ev) { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); show(i, true); } });
     nodes[i] = g;
   });
 
