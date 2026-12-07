@@ -9,6 +9,6 @@ A change, from a backlog entry or from a request with no entry, is ready when it
   The reason tells the last two from a change that needs the case: one that names the structure, or what the maintainer gains, is enough; one that names an answer that went wrong ("the post came out with the wrong margin") asks for the case. When the reason isn't given (a bare "improve it"), ask for it once, in one sentence, without asking for a case or a request. An impression about how a skill answers ("it's off") isn't a reason: it asks for the case.
 - **The expected behavior:** what the skill should do after the change, in Description.
 - **Acceptance criteria**, in their field.
-- **No open questions.**
+- **No open questions** the plan can't propose an answer to (as above).
 
 An entry that lacks any of these needs clarification. Set an entry's readiness by this test each time it's written or changed, and when it needs clarification, tell the maintainer what it lacks.
