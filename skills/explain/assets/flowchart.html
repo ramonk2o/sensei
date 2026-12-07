@@ -18,20 +18,31 @@ font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--fg);max-
 .fc .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--mut);margin:0 0 8px}
 .fc .legend i{display:inline-block;width:11px;height:11px;border-radius:3px;border:1.5px solid;margin-right:5px;vertical-align:-1px}
 .fc .legend .lp{color:var(--loop)}
-.fc .card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:12px 16px;margin-top:10px}
-.fc .card h3{margin:0 0 6px;font-size:15px}
-.fc .card dl{margin:0;display:grid;grid-template-columns:max-content 1fr;gap:3px 12px}
-.fc .card dt{color:var(--mut)}.fc .card dd{margin:0}
+.fc .stage{position:relative}
+.fc .pop{display:none;position:absolute;z-index:2;box-sizing:border-box;width:300px;max-width:100%;background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:12px 16px;box-shadow:0 6px 20px rgba(0,0,0,.18);font-size:13px}
+.fc .pop.open{display:block}
+.fc .pop h3{margin:0 22px 6px 0;font-size:14.5px}
+.fc .pop dl{margin:0;display:grid;grid-template-columns:max-content 1fr;gap:3px 10px}
+.fc .pop dt{color:var(--mut)}.fc .pop dd{margin:0}
+.fc .pop .x{position:absolute;top:6px;right:8px;font:inherit;font-size:18px;line-height:1;padding:2px 6px;border:0;background:none;color:var(--mut);cursor:pointer}
+.fc .pop .x:hover{color:var(--fg)}
+.fc .hint{color:var(--mut);font-size:12px;margin:8px 0 0}
 .fc .nav{display:flex;align-items:center;gap:10px;margin-top:10px}
-.fc .nav button{font:inherit;padding:4px 14px;border-radius:6px;border:1px solid var(--bd);background:var(--card);color:var(--fg);cursor:pointer}
+.fc .nav button{font:inherit;padding:3px 12px;border-radius:6px;border:1px solid var(--bd);background:var(--card);color:var(--fg);cursor:pointer}
 .fc .nav button:disabled{opacity:.4;cursor:default}
 .fc .nav span{color:var(--mut);font-size:12px}
 </style>
 <div class="fc" id="flow">
   <div class="legend" id="flow-legend"></div>
-  <svg id="flow-svg" role="group" aria-label="Flowchart"></svg>
-  <div class="card" id="flow-card" aria-live="polite"></div>
-  <div class="nav"><button id="flow-prev">Previous</button><button id="flow-next">Next</button><span id="flow-count"></span></div>
+  <div class="stage" id="flow-stage">
+    <svg id="flow-svg" role="group" aria-label="Flowchart"></svg>
+    <div class="pop" id="flow-pop" role="dialog">
+      <button class="x" id="flow-close" aria-label="Close">×</button>
+      <div id="flow-card" aria-live="polite"></div>
+      <div class="nav"><button id="flow-prev">Previous</button><button id="flow-next">Next</button><span id="flow-count"></span></div>
+    </div>
+  </div>
+  <p class="hint" id="flow-hint"></p>
 </div>
 <script type="application/json" id="flow-data">
 {"title":"example","steps":[
@@ -48,7 +59,7 @@ font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--fg);max-
   var NS = "http://www.w3.org/2000/svg";
   var L = Object.assign({ skill: "The skill", script: "A script", agent: "An agent", user: "The user", back: "goes back to an earlier step",
     who: "Who", what: "What happens", out: "What comes out", fail: "If it fails", goes: "Goes to", end: "End",
-    prev: "Previous", next: "Next", unknown: "Not clear in the skill's files", badnext: "Unknown step in next" }, D.labels || {});
+    prev: "Previous", next: "Next", hint: "Click a step to see its details.", close: "Close", unknown: "Not clear in the skill's files", badnext: "Unknown step in next" }, D.labels || {});
   var UNKNOWN = L.unknown, WHO = { skill: L.skill, script: L.script, agent: L.agent, user: L.user };
   var svg = document.getElementById("flow-svg"), card = document.getElementById("flow-card");
   var by = {}, idx = {};
@@ -145,7 +156,8 @@ font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--fg);max-
     nodes[i] = g;
   });
 
-  if (bad.length) { var w = h("p", L.badnext + ": " + bad.join(", "), card.parentNode); w.style.color = "var(--loop)"; card.parentNode.insertBefore(w, card); }
+  var stage = document.getElementById("flow-stage"), pop = document.getElementById("flow-pop"), close = document.getElementById("flow-close");
+  if (bad.length) { var w = h("p", L.badnext + ": " + bad.join(", ")); w.style.color = "var(--loop)"; stage.parentNode.insertBefore(w, stage); }
   var lg = document.getElementById("flow-legend");
   Object.keys(WHO).forEach(function (w) {
     var sp = h("span", null, lg), sw = h("i", null, sp);
@@ -154,9 +166,29 @@ font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--fg);max-
   });
   if (loops.length) { var l = h("span", "- - ▶ " + L.back, lg); l.className = "lp"; }
 
-  var cur = 0, prev = document.getElementById("flow-prev"), next = document.getElementById("flow-next");
+  // The popover sits beside the open step: to its right, to its left when there is no room,
+  // below it (or above) when neither side has room, always kept inside the chart's area.
+  var cur = -1, prev = document.getElementById("flow-prev"), next = document.getElementById("flow-next");
   prev.textContent = L.prev; next.textContent = L.next;
-  function show(i) {
+  document.getElementById("flow-hint").textContent = L.hint;
+  close.setAttribute("aria-label", L.close); close.title = L.close;
+  function place() {
+    if (cur < 0) return;
+    stage.style.minHeight = "";
+    var st = stage.getBoundingClientRect(), b = nodes[cur].getBoundingClientRect();
+    var pw = pop.offsetWidth, ph = pop.offsetHeight, gap = 10, W = st.width, H = st.height;
+    var bl = b.left - st.left, br = b.right - st.left, bt = b.top - st.top, bb = b.bottom - st.top, left, top;
+    if (br + gap + pw <= W || bl - gap - pw >= 0) {
+      left = br + gap + pw <= W ? br + gap : bl - gap - pw;
+      top = Math.max(0, Math.min(bt + b.height / 2 - ph / 2, H - ph));
+    } else {
+      left = Math.max(0, Math.min(bl + b.width / 2 - pw / 2, W - pw));
+      top = bb + gap + ph <= H || bt - gap - ph < 0 ? bb + gap : bt - gap - ph;
+    }
+    if (top + ph > H) stage.style.minHeight = (top + ph) + "px";
+    pop.style.left = left + "px"; pop.style.top = top + "px";
+  }
+  function show(i, scroll) {
     cur = i;
     S.forEach(function (_, j) { nodes[j].classList.toggle("on", j === i); });
     var s = S[i];
@@ -170,9 +202,26 @@ font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--fg);max-
     });
     prev.disabled = i === 0; next.disabled = i === S.length - 1;
     document.getElementById("flow-count").textContent = (i + 1) + " / " + S.length;
+    pop.setAttribute("aria-label", (i + 1) + ". " + s.title);
+    pop.classList.add("open");
+    place();
+    if (scroll && pop.scrollIntoView) pop.scrollIntoView({ block: "nearest" });
   }
-  prev.addEventListener("click", function () { if (cur > 0) show(cur - 1); });
-  next.addEventListener("click", function () { if (cur < S.length - 1) show(cur + 1); });
-  show(0);
+  function hide() {
+    if (cur < 0) return;
+    var was = cur;
+    cur = -1;
+    pop.classList.remove("open");
+    stage.style.minHeight = "";
+    S.forEach(function (_, j) { nodes[j].classList.remove("on"); });
+    if (pop.contains(document.activeElement)) nodes[was].focus();
+  }
+  prev.addEventListener("click", function () { if (cur > 0) show(cur - 1, true); });
+  next.addEventListener("click", function () { if (cur < S.length - 1) show(cur + 1, true); });
+  close.addEventListener("click", hide);
+  svg.addEventListener("click", function (ev) { if (!(ev.target.closest && ev.target.closest(".box"))) hide(); });
+  document.addEventListener("keydown", function (ev) { if (ev.key === "Escape") hide(); });
+  window.addEventListener("resize", place);
+  if (window.ResizeObserver) new ResizeObserver(place).observe(svg);
 })();
 </script>
