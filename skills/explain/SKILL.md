@@ -1,6 +1,6 @@
 ---
 name: explain
-description: Shows what any skill does and how, as a clickable flowchart in the chat plus a short text: steps, who does each, loops and forks; changes nothing, e.g. 'explain what skills/outline/SKILL.md does, step by step'. Not for judging a skill (/sensei:spar) or presenting sensei (help).
+description: Shows what any skill, by name or path, does and how, as a clickable flowchart in the chat plus a short text: steps, who does each, loops and forks; changes nothing, e.g. 'explain what skills/outline/SKILL.md does, step by step'. Not for judging a skill (/sensei:spar) or presenting sensei (help).
 ---
 
 # Explain
