@@ -25,6 +25,7 @@ applied to how the skills behave.
 
 ### Fixed
 
+- help and explain: a bare "help" no longer starts `help`, and a question on how sensei's skills differ (e.g. train or meditate) starts it more reliably, answered with its tour as before; `explain` starts more reliably when a skill is named only by its name.
 - explain: in another language, no text of the chart stays in English: each step's box shows only its number, its color and the details still saying who does it, and the names a screen reader gives the chart and each step, and the warning for a link to a missing step, follow the user's language.
 
 ## [2.1.0] - 2026-12-04
