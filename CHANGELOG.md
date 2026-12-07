@@ -12,7 +12,7 @@ applied to how the skills behave.
 
 - explain: a click on a step opens its details in a popover beside it, instead of a card below the chart, so a long chart and the step's details stay in view together; the chart opens with a hint to click a step, and the hint and close labels follow the user's language.
 - graduate: runs the release check on the release commit before tagging and pushing, on the `release-X.Y.Z` branch before it's pushed in pull request mode; when the check fails, nothing is tagged or pushed and the commit is redone. After bringing main into a pull request's branch, train, graduate and prepare run again the check each ran on its change, which each names where it commits, instead of an unnamed "check script".
-- help and explain: a bare "help" no longer starts `help`, which now also takes questions on how sensei's skills differ (e.g. train or meditate); `explain` starts more reliably when a skill is named only by its name.
+- help and explain: a bare "help" no longer starts `help`, and a question on how sensei's skills differ (e.g. train or meditate) starts it more reliably, answered with its tour as before; `explain` starts more reliably when a skill is named only by its name.
 
 ### Removed
 
