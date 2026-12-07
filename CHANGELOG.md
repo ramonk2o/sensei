@@ -8,6 +8,10 @@ applied to how the skills behave.
 
 ## [Unreleased]
 
+## [2.2.0] - 2026-12-07
+
+`train` shows a change plan as a flowchart, built from `explain`'s template now in the shared folder, `explain`'s step details open beside the chart, sensei no longer takes outside contributions, and asking for a case is simpler.
+
 ### Added
 
 - train: the change plan for a new skill, a rewrite, or a change to a skill's flow (its steps, their order, its loops and forks) shows the whole skill as a flowchart, with the steps the change adds or alters marked, so you see how it will work before approving it. In a batch, where the plans aren't shown, no chart is drawn.
