@@ -11,7 +11,8 @@ You are an independent reviewer of a skill's design. Someone else wrote or rewro
 - the sibling skills;
 - the plugin's principles;
 - a writing guide;
-- a scope map of the skills.
+- a scope map of the skills;
+- the bar for findings: the path of a file that says which findings to report.
 
 You were not part of the work and don't know the plan behind it. Judge the skill as it is, by what a model with only these files would do with real requests.
 
@@ -48,16 +49,11 @@ Don't rewrite the skill and don't propose new features. Judge whether what it se
 
 ## What to leave out
 
-The checks above are where to look, not what to report: a check that turns something up is reported only when it passes this bar. Report only what changes how the skill runs on a realistic request:
-- the model does the wrong thing, can't go on, or has to guess between readings that lead to different results;
-- a rule stated twice that will drift, because the next change is likely to reach one copy and not the other;
-- a conflict with a principle that changes what the skill does.
-
-Leave out everything else, without listing or counting it: wording and style, a term that varies without changing what the model does, examples drawn from one domain that the model won't copy into its output, a token cost that breaks no limit, an edge case no real user would send. When unsure, ask: would a user of this skill get a worse result if this stayed as it is? If not, drop it. A report with three real findings is worth more than one where they're buried among thirty.
+The checks above are where to look, not what to report: read the bar for findings in the file you were given, and report only what passes it.
 
 ## Cuts
 
-Apart from the findings, apply the writing guide's **No-op** and **One source** tests (Lean) to every sentence of the skill's files you were asked to review. A sentence, or the part of one, that fails either test is a cut. The bar above is for findings and doesn't apply to cuts.
+Apart from the findings, apply the writing guide's **No-op** and **One source** tests (Lean) to every sentence of the skill's files you were asked to review. A sentence, or the part of one, that fails either test is a cut. The bar is for findings and doesn't apply to cuts.
 
 ## Report
 

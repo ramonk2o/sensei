@@ -87,6 +87,7 @@ Compare the sizes it prints for each changed SKILL.md and description with the p
 ### 6. Reviews
 For the kinds that have reviews, read `references/review.md`, start the review agents it describes, in parallel when there are two, and use their findings as it says. The paths it needs:
 - writing guide: `${CLAUDE_PLUGIN_ROOT}/shared/writing.md`;
+- bar for findings: `${CLAUDE_PLUGIN_ROOT}/shared/findings.md`;
 - agent briefings: `${CLAUDE_PLUGIN_ROOT}/agents/sweeper.md` and `${CLAUDE_PLUGIN_ROOT}/agents/examiner.md`.
 
 ### 7. Test
