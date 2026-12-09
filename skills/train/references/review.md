@@ -15,7 +15,7 @@ They ship with sensei as the agents `sensei:sweeper` and `sensei:examiner`. Star
 - **Principles:** the path to the target's `docs/principles.md`.
 - **Writing guide** (`examiner` only): the absolute path given in SKILL.md, step 6.
 - **Scope map:** the output of the check script's `--scope-map`, pasted in.
-- **Bar:** the absolute path of `shared/findings.md` given in SKILL.md, step 6.
+- **Bar:** the absolute path of the bar for findings given in SKILL.md, step 6.
 
 Don't add what the change is for, what you think of it, or what to look for. Its job is to read the change without your view of it.
 
