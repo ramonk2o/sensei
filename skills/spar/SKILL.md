@@ -35,6 +35,7 @@ Start the agent `sensei:examiner` with a message that holds only:
 - **Principles:** the path from step 2, or "none: judge by the writing guide". When step 2 uses the default limits, add them, in numbers.
 - **Writing guide:** `${CLAUDE_PLUGIN_ROOT}/shared/writing.md`.
 - **Scope map:** step 3's output.
+- **Bar:** `${CLAUDE_PLUGIN_ROOT}/shared/findings.md`.
 
 When the skill has siblings, start `sensei:sweeper` at the same time, with the same message without the writing guide. Add nothing about what you think of the skill: the review is worth more for not knowing it. If the agents aren't available, start a general agent with the same message, prefixed by the body of `${CLAUDE_PLUGIN_ROOT}/agents/examiner.md` (or `sweeper.md`) without its frontmatter.
 
@@ -43,7 +44,7 @@ When the skill has siblings, start `sensei:sweeper` at the same time, with the s
 One message:
 - **Criteria:** which ones judged the skill (step 2), and its limits.
 - **Check:** the script's failures and warnings, and the sizes against the limits.
-- **Findings:** the agents' findings on this skill that pass the bar ("What to leave out" in `${CLAUDE_PLUGIN_ROOT}/agents/examiner.md`), merged and ranked, each with where, what and the fix.
+- **Findings:** the agents' findings on this skill that pass the bar for findings (`${CLAUDE_PLUGIN_ROOT}/shared/findings.md`), merged and ranked, each with where, what and the fix.
 - **Cuts:** the examiner's cuts, as their own list.
 - **With sensei:** which of these findings and cuts recreating it would settle, and how: rebuilt minimal from the requests it serves, each rule kept only where a test on one of them earns it, the description tested by a trigger suite.
 - **Next step:**

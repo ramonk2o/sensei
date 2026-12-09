@@ -15,6 +15,7 @@ They ship with sensei as the agents `sensei:sweeper` and `sensei:examiner`. Star
 - **Principles:** the path to the target's `docs/principles.md`.
 - **Writing guide** (`examiner` only): the absolute path given in SKILL.md, step 6.
 - **Scope map:** the output of the check script's `--scope-map`, pasted in.
+- **Bar:** the absolute path of the bar for findings given in SKILL.md, step 6.
 
 Don't add what the change is for, what you think of it, or what to look for. Its job is to read the change without your view of it.
 
@@ -27,7 +28,7 @@ Each agent returns findings ranked by severity, each with:
 - what is wrong;
 - a suggested fix.
 
-Before showing them, read the bar ("What to leave out" in the sweeper's briefing, path in SKILL.md, step 6; the examiner's briefing holds the same text, and a change to it reaches both). Drop every finding that fails it, even when an agent reported it, and don't list or count what you dropped. When both agents ran, show the remaining findings together, ranked, merging duplicates. For each one, say whether you agree and what you'd do:
+Before showing them, read the bar for findings (`../../../shared/findings.md`). Drop every finding that fails it, even when an agent reported it, and don't list or count what you dropped. When both agents ran, show the remaining findings together, ranked, merging duplicates. For each one, say whether you agree and what you'd do:
 - **Fixes that change no decision:** a leftover, a broken reference, a term made consistent, a sibling the plan missed. These go straight to the branch.
 - **Fixes that add a rule or change a decision:** proposals, applied only on the maintainer's OK. For a conflict with a principle, propose the way out weighed as in `../../../shared/conflicts.md`.
 - **Findings you disagree with:** say why. The maintainer decides.
