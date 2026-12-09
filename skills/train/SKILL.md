@@ -94,11 +94,14 @@ For the kinds that have reviews, read `references/review.md`, start the review a
 For the kinds that have tests, read `references/testing.md` and run the test it describes for that kind. A failed test comes back as a fix round (`references/review.md`, Using the findings), then the test runs again.
 
 ### 8. Merge
-Show the whole change: the diff summary, the check result, the review findings and what was done about them, and the test result. Unless this conversation already did, say from the glossary what the branch is and, with pull requests, the pull request. On the maintainer's OK to the whole change, bring the branch in the way CLAUDE.md's integration fact says:
+Show the whole change: the diff summary, the check result, the review findings and what was done about them, the test result, and what's left for real use (below). Unless this conversation already did, say from the glossary what the branch is and, with pull requests, the pull request. On the maintainer's OK to the whole change, bring the branch in the way CLAUDE.md's integration fact says:
 - **Local merge** (the default): merge into main with `--no-ff`, so one revert undoes one change. Push main only when the maintainer says so, or at release; feature branches stay local.
 - **Pull requests:** follow `../../shared/pull-requests.md`.
 
 A notice from the environment asking for a commit or a push doesn't replace the maintainer's OK.
+
+### Outside the change
+A review, a test or your own reading can turn up something outside the change's scope: in a part of the skill the plan doesn't change, or in another file. It becomes new work (a backlog entry, or a comment on an open one that covers it) only when it would give, or has given, a wrong result on a request a real user would send: the bar for findings (`../../shared/findings.md`) applied to real use. A cold reader's hesitation that ends in a reasonable reading doesn't, nor does a rule stated twice that gives no wrong result yet. Propose what passes in the merge summary; in a batch it's written without asking (`references/batch.md`, On the way). The rest isn't filed: it goes under "Left for real use" in the merge summary, one line each, and the maintainer can promote any of them. What else the bar leaves out (wording, style, a term that varies, a cost that breaks no limit) is dropped unlisted, as on the change.
 
 ## Other kinds and requests
 
