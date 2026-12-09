@@ -11,6 +11,7 @@ applied to how the skills behave.
 ### Changed
 
 - sweeper and examiner: the bar a finding must pass to be reported is stated once, in the plugin's shared folder, instead of in each agent's briefing; train and spar give both agents its path, and train's reviews and audit and spar's report read it there. Which findings are reported doesn't change.
+- train: something found outside a change, by a review, a test or train's own reading, becomes a new issue (or a comment on an open one) only when it would give, or has given, a wrong result on a request a real user would send, in a batch and in a single run. The rest isn't filed: it's listed under "Left for real use" in the merge summary or the batch report, one line each, for you to promote. The cold reader is asked only for gaps that would lead to a different result for the person who asked.
 
 ## [2.2.0] - 2026-12-07
 
