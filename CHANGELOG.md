@@ -8,6 +8,10 @@ applied to how the skills behave.
 
 ## [Unreleased]
 
+## [2.3.0] - 2026-12-09
+
+`train` files a finding outside a change only when it would give a wrong result in real use, and lists the rest for you; the reviewers' bar for a finding lives in one shared place.
+
 ### Changed
 
 - sweeper and examiner: the bar a finding must pass to be reported is stated once, in the plugin's shared folder, instead of in each agent's briefing; train and spar give both agents its path, and train's reviews and audit and spar's report read it there. Which findings are reported doesn't change.
